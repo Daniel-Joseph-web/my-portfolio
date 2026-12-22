@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Aperture, ArrowLeft, CircleHelp, LayoutDashboard, LogOut, PanelTop, Settings2 } from "lucide-react";
@@ -17,7 +18,7 @@ export function AdminShell({ children, name }: { children: ReactNode; name: stri
   return (
     <div className="admin-frame">
       <aside className="admin-sidebar">
-        <Link className="admin-brand" href="/admin"><span className="admin-brand-icon"><Aperture size={20} /></span><span>folio<span className="admin-brand-dot">.</span><small>CONTENT STUDIO</small></span></Link>
+        <Link className="admin-brand" href="/admin" aria-label="Mechanizo portfolio studio"><Image className="admin-brand-logo" src="/images/daniel-joseph-mark.png" alt="" width={66} height={22} /><span className="admin-brand-copy">MECHANIZO<small>PORTFOLIO STUDIO</small></span></Link>
         <p className="admin-label">WORKSPACE</p>
         <nav className="admin-nav" aria-label="CMS navigation">
           {nav.map(({ href, label, icon: Icon, exact }) => {

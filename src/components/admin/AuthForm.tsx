@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Aperture, ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { signInAdmin, signUpAdmin } from "@/app/actions";
 
 export function AuthForm({ setup, message }: { setup: boolean; message?: string }) {
@@ -11,8 +12,8 @@ export function AuthForm({ setup, message }: { setup: boolean; message?: string 
     <div className="auth-page">
       <Link className="auth-back" href="/"><ArrowLeft size={16} /> Back to the portfolio</Link>
       <section className="auth-card">
-        <Link className="auth-mark" href="/" aria-label="Portfolio home"><Aperture size={20} /></Link>
-        <p className="eyebrow">A QUIET LITTLE CORNER OF THE INTERNET</p>
+        <Link className="auth-mark" href="/" aria-label="Mechanizo home"><Image src="/images/daniel-joseph-mark.png" alt="" width={66} height={22} /><span>MECHANIZO</span></Link>
+        <p className="eyebrow">PORTFOLIO STUDIO · SECURE SIGN IN</p>
         <h1>{setup ? "A space of your own." : "Welcome back."}</h1>
         <p className="auth-lede">{setup ? "First, create your secure portfolio-owner account. Use your authorized email and a strong password." : "Sign in to your private content studio and pick up where you left off."}</p>
         {message && <div className="auth-message" role="status"><LockKeyhole size={15} />{message}</div>}
