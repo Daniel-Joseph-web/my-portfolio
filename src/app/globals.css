@@ -1004,10 +1004,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   translate:none;
   transform:none;
   text-align:center;
-  color:#252525;
+  color:#777b80;
+  background:linear-gradient(180deg,#aeb3b8 0%,#62676c 24%,#969ba0 43%,#454a4f 58%,#858a8f 78%,#555a5f 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
   font-size:clamp(138px,19.5vw,267px);
-  color:#242424;
-  text-shadow:-1px -1px 0 rgba(255,255,255,.12),1px 1px 0 rgba(0,0,0,.95),0 5px 12px rgba(0,0,0,.8);
+  text-shadow:-2px -2px 2px rgba(255,255,255,.24),1px 1px 0 rgba(255,255,255,.12),2px 3px 1px rgba(0,0,0,.82),5px 7px 12px rgba(0,0,0,.68);
+  filter:drop-shadow(-1px -1px 1px rgba(255,255,255,.11));
 }
 .hero-person { z-index:3; }
 .hero-person::before {
