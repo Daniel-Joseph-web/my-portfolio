@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, BrainCircuit, Code2, Cpu, Globe2 } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, BrainCircuit, Code2, Cpu, Globe2, UserRound } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { RevealObserver } from "@/components/site/RevealObserver";
@@ -66,20 +66,21 @@ export default async function Home() {
         <section className="hero-card" aria-labelledby="hero-title">
           <span className="hero-card-grain" aria-hidden="true" />
           <div className="hero-stage">
-            <p className="hero-ghost-word" aria-hidden="true">{content.role.toUpperCase()}</p>
+            <p className="hero-ghost-word" aria-hidden="true">DEVELOPER</p>
+            <svg className="hero-tech-lines" viewBox="0 0 1440 820" preserveAspectRatio="none" aria-hidden="true"><path d="M0 398H118L153 432H258" /><path d="M1174 472H1316L1440 346" /><path d="M1434 0V156" /></svg>
             <div className="hero-arch" aria-hidden="true"><span className="hero-arch-glow" /><span className="hero-arch-ring" /></div>
             <div className="hero-person">
               <Image src={content.portrait_url || "/images/portrait-cutout.png"} alt="Portrait of Joseph" fill priority sizes="(max-width: 760px) 92vw, 58vw" unoptimized className="hero-person-image" />
             </div>
-            <span className="hero-pill hero-pill--left"><Code2 size={16} /> Product Engineering</span>
+            <span className="hero-pill hero-pill--left"><Code2 size={16} /> Web Design</span>
             <span className="hero-pill hero-pill--right"><Cpu size={15} /> Web Development</span>
           </div>
           <div className="hero-copy">
-            <div className="hero-intro"><span className="intro-greeting">Hey, I’m <strong>Joseph</strong>.</span><h1 id="hero-title">{content.hero_title.split("\n").map((line, i) => <span key={`${line}-${i}`}>{line}</span>)}</h1><p>{content.hero_description}</p><a href="#work" className="hero-scroll-link"><span>Get to know my work</span><span className="scroll-icon"><ArrowDown size={14} /></span></a></div>
-            <div className="hero-aside" aria-label={`Joseph, ${content.role}, based in ${content.location}`}>
-              <div className="hero-aside-profile"><Asterisk className="hero-aside-avatar" size={38} strokeWidth={1.8} /><span><strong>Joseph</strong><small>{content.role}</small></span></div>
+            <div className="hero-intro"><span className="intro-greeting">Hey, I&apos;m <strong>Joseph</strong>.</span><h1 id="hero-title">{content.hero_title.split("\n").map((line, i) => <span key={`${line}-${i}`}>{line}</span>)}</h1><p>{content.hero_description}</p><a href="#work" className="hero-scroll-link"><span>Get to know my work</span><span className="scroll-icon"><ArrowDown size={14} /></span></a></div>
+            <div className="hero-aside" aria-label="Joseph, digital creator and engineer, with over five years of experience">
+              <div className="hero-aside-profile"><UserRound className="hero-aside-avatar" size={25} strokeWidth={2} /><span><strong>Joseph</strong><small>Digital Creator | Engineer</small></span></div>
               <span className="hero-aside-divider" aria-hidden="true" />
-              <div className="hero-aside-location"><small>BASED IN</small><strong>{content.location}</strong></div>
+              <div className="hero-aside-experience"><strong>5+</strong><small>Years Experience</small></div>
             </div>
           </div>
         </section>
