@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, MoveUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, BrainCircuit, Code2, Cpu, Globe2, Sparkles } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { defaultContent } from "@/lib/defaults";
 import { getPortfolio } from "@/lib/portfolio";
 import type { PortfolioProject, SiteContent } from "@/types/portfolio";
+
+const focusIcons = [Code2, Cpu, BrainCircuit, Globe2];
 
 export async function generateMetadata(): Promise<Metadata> {
   const portfolio = await getPortfolio();
@@ -76,12 +78,22 @@ export default async function Home() {
             <span className="hero-stage-caption"><span className="caption-dot" /> OPEN TO WHAT’S NEXT</span>
           </div>
           <div className="hero-copy">
-            <div className="hero-intro"><span className="intro-greeting">HELLO, WORLD <Asterisk size={12} /></span><h1 id="hero-title">{content.hero_title.split("\n").map((line, i) => <span key={`${line}-${i}`}>{line}</span>)}</h1><p>{content.hero_description}</p><a href="#work" className="hero-scroll-link"><span>Get to know my work</span><span className="scroll-icon"><ArrowDown size={14} /></span></a></div>
-            <div className="hero-aside"><span className="aside-hello">A LITTLE ABOUT ME <ArrowUpRight size={14} /></span><div className="hero-status-mark"><Asterisk size={22} strokeWidth={1.2} /><span>GOOD<br />BY DESIGN</span></div><p className="hero-focus">{content.hero_eyebrow}</p><p className="hero-location">{content.availability}</p></div>
+            <div className="hero-intro"><span className="intro-greeting">HELLO, I’M DANIEL <Asterisk size={12} /></span><h1 id="hero-title">{content.hero_title.split("\n").map((line, i) => <span key={`${line}-${i}`}>{line}</span>)}</h1><p>{content.hero_description}</p><a href="#work" className="hero-scroll-link"><span>Get to know my work</span><span className="scroll-icon"><ArrowDown size={14} /></span></a></div>
+            <div className="hero-aside" aria-label={`${content.full_name}, ${content.role}, based in ${content.location}`}>
+              <div className="hero-aside-profile"><Asterisk className="hero-aside-avatar" size={38} strokeWidth={1.8} /><span><strong>{content.full_name}</strong><small>{content.role}</small></span></div>
+              <span className="hero-aside-divider" aria-hidden="true" />
+              <div className="hero-aside-location"><small>BASED IN</small><strong>{content.location}</strong></div>
+            </div>
           </div>
           <span className="hero-sticker" aria-hidden="true"><span>MADE OF<br />CURIOSITY</span><Asterisk size={21} /></span>
         </section>
-        <div className="below-hero-ribbon"><span>Ideas into things that work.</span><span className="ribbon-divider" /><span>{content.location || "Nigeria"} <MoveUpRight size={12} /></span><span className="ribbon-wiggle" aria-hidden="true">✳</span></div>
+        <div className="below-hero-ribbon" aria-label="Areas of focus">
+          {content.focus_areas.slice(0, 4).map((focus, index) => {
+            const FocusIcon = focusIcons[index % focusIcons.length];
+            return <span className="ribbon-focus" key={`${focus}-${index}`}><FocusIcon size={19} strokeWidth={1.8} /><span>{focus}</span></span>;
+          })}
+          <span className="ribbon-wiggle" aria-hidden="true">✳</span>
+        </div>
       </div>
 
       <section className="about-section section-wrap" id="about" aria-labelledby="about-title">
