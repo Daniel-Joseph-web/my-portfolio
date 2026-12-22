@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, BrainCircuit, Code2, Cpu, Globe2, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, BrainCircuit, Code2, Cpu, Globe2 } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { RevealObserver } from "@/components/site/RevealObserver";
@@ -61,31 +61,27 @@ export default async function Home() {
   }
   return (
     <main className="portfolio-page" id="top">
-      <div className="page-ambient page-ambient--one" aria-hidden="true" /><div className="page-ambient page-ambient--two" aria-hidden="true" />
       <div className="top-frame">
-        <Navbar brand={content.brand} />
+        <Navbar brand="Mechanizo" />
         <section className="hero-card" aria-labelledby="hero-title">
           <span className="hero-card-grain" aria-hidden="true" />
-          <span className="hero-corner-note"><Sparkles size={14} /> A LITTLE DIFFERENT, BY DESIGN</span>
           <div className="hero-stage">
             <p className="hero-ghost-word" aria-hidden="true">{content.role.toUpperCase()}</p>
             <div className="hero-arch" aria-hidden="true"><span className="hero-arch-glow" /><span className="hero-arch-ring" /></div>
             <div className="hero-person">
-              <Image src={content.portrait_url || "/images/portrait-cutout.png"} alt="Portrait of Daniel Joseph" fill priority sizes="(max-width: 760px) 92vw, 58vw" unoptimized className="hero-person-image" />
+              <Image src={content.portrait_url || "/images/portrait-cutout.png"} alt="Portrait of Joseph" fill priority sizes="(max-width: 760px) 92vw, 58vw" unoptimized className="hero-person-image" />
             </div>
-            <span className="hero-pill hero-pill--left"><Asterisk size={16} /> Thoughtfully made</span>
-            <span className="hero-pill hero-pill--right">Good ideas. Good energy. <Sparkles size={15} /></span>
-            <span className="hero-stage-caption"><span className="caption-dot" /> OPEN TO WHAT’S NEXT</span>
+            <span className="hero-pill hero-pill--left"><Code2 size={16} /> Product Engineering</span>
+            <span className="hero-pill hero-pill--right"><Cpu size={15} /> Web Development</span>
           </div>
           <div className="hero-copy">
-            <div className="hero-intro"><span className="intro-greeting">HELLO, I’M DANIEL <Asterisk size={12} /></span><h1 id="hero-title">{content.hero_title.split("\n").map((line, i) => <span key={`${line}-${i}`}>{line}</span>)}</h1><p>{content.hero_description}</p><a href="#work" className="hero-scroll-link"><span>Get to know my work</span><span className="scroll-icon"><ArrowDown size={14} /></span></a></div>
-            <div className="hero-aside" aria-label={`${content.full_name}, ${content.role}, based in ${content.location}`}>
-              <div className="hero-aside-profile"><Asterisk className="hero-aside-avatar" size={38} strokeWidth={1.8} /><span><strong>{content.full_name}</strong><small>{content.role}</small></span></div>
+            <div className="hero-intro"><span className="intro-greeting">Hey, I’m <strong>Joseph</strong>.</span><h1 id="hero-title">{content.hero_title.split("\n").map((line, i) => <span key={`${line}-${i}`}>{line}</span>)}</h1><p>{content.hero_description}</p><a href="#work" className="hero-scroll-link"><span>Get to know my work</span><span className="scroll-icon"><ArrowDown size={14} /></span></a></div>
+            <div className="hero-aside" aria-label={`Joseph, ${content.role}, based in ${content.location}`}>
+              <div className="hero-aside-profile"><Asterisk className="hero-aside-avatar" size={38} strokeWidth={1.8} /><span><strong>Joseph</strong><small>{content.role}</small></span></div>
               <span className="hero-aside-divider" aria-hidden="true" />
               <div className="hero-aside-location"><small>BASED IN</small><strong>{content.location}</strong></div>
             </div>
           </div>
-          <span className="hero-sticker" aria-hidden="true"><span>MADE OF<br />CURIOSITY</span><Asterisk size={21} /></span>
         </section>
         <div className="below-hero-ribbon" aria-label="Areas of focus">
           {content.focus_areas.slice(0, 4).map((focus, index) => {
@@ -113,7 +109,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="site-footer"><a href="#top" className="footer-brand" aria-label="Back to top">{content.brand}<span>.</span><ArrowUpRight size={14} /></a><span className="footer-made">Made with patience, and probably too much coffee.</span><div className="footer-socials">{content.social_links.map((social, index) => <a key={`${social.url}-${index}`} href={social.url} target="_blank" rel="noreferrer">{social.label}<Arrow size={12} /></a>)}{content.email && <a href={`mailto:${content.email}`}>Email<Arrow size={12} /></a>}</div><span className="footer-year">© {new Date().getFullYear()}</span></footer>
+      <footer className="site-footer"><a href="#top" className="footer-brand" aria-label="Back to top">Mechanizo<span>.</span><ArrowUpRight size={14} /></a><span className="footer-made">Made with patience, and probably too much coffee.</span><div className="footer-socials">{content.social_links.map((social, index) => <a key={`${social.url}-${index}`} href={social.url} target="_blank" rel="noreferrer">{social.label}<Arrow size={12} /></a>)}{content.email && <a href={`mailto:${content.email}`}>Email<Arrow size={12} /></a>}</div><span className="footer-year">© {new Date().getFullYear()}</span></footer>
       <RevealObserver />
     </main>
   );

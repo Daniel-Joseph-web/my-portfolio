@@ -280,3 +280,51 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .ribbon-focus svg { width: 15px; height: 15px; }
   .ribbon-wiggle { display: none; }
 }
+
+/* User-requested clean, unframed hero: keep the logo lockup and Joseph's profile, remove the decorative frame/linework. */
+.portfolio-page { background:#08090b; }
+.top-frame { width:min(1440px,calc(100% - 88px)); margin:0 auto; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.top-frame::before { display:none; }
+.nav-wrap { height:94px; padding:0 12px; border:0; }
+.nav-scroll-note { display:none; }
+.brand { gap:14px; font-size:16px; }
+.brand-name { color:#f6f4f0; font-size:16px; font-weight:720; letter-spacing:.075em; text-transform:uppercase; }
+.site-nav a:first-child::after { display:none; }
+.site-nav a:first-child { color:#ff7414; }
+.nav-cta { padding-left:18px; }
+.hero-card { height:clamp(650px,57vw,790px); min-height:650px; margin:0; border:0; border-radius:0; color:#f4f2ee; background:#08090b radial-gradient(ellipse at 52% 55%,rgba(255,95,0,.18),transparent 38%); box-shadow:none; }
+.hero-card::before,.hero-card-grain,.hero-corner-note,.hero-stage-caption,.hero-sticker { display:none; }
+.hero-ghost-word { top:10%; color:rgba(224,223,219,.22); font-size:clamp(130px,22vw,310px); }
+.hero-arch { top:9%; bottom:12%; width:clamp(390px,52vw,700px); border:2px solid #ff7414; border-radius:50%; background:radial-gradient(ellipse at 50% 70%,rgba(255,100,0,.2),rgba(255,100,0,.025) 50%,transparent 75%); box-shadow:0 0 22px rgba(255,103,0,.3),inset 0 0 24px rgba(255,103,0,.06); }
+.hero-arch::after { display:none; }
+.hero-arch-glow { top:34%; background:rgba(255,113,12,.28); filter:blur(65px); }
+.hero-arch-ring { display:none; }
+.hero-person { bottom:-8%; width:clamp(460px,56vw,760px); }
+.hero-person-image { filter:drop-shadow(0 0 32px rgba(255,91,0,.13)); }
+.hero-pill { border-color:rgba(255,112,12,.88); color:#f4f2ee; background:rgba(8,8,9,.84); box-shadow:0 0 18px rgba(255,105,0,.12); }
+.hero-pill svg { color:#ff7414; }
+.hero-copy { bottom:34px; left:4.4%; right:4.4%; }
+.intro-greeting { display:block; margin-bottom:13px; color:#f4f2ee; font-size:clamp(16px,2vw,24px); font-weight:450; letter-spacing:-.025em; text-transform:none; }
+.intro-greeting strong { color:#ff7414; font-weight:700; }
+.hero-intro h1 { color:#f5f3ef; }
+.hero-intro h1 span:last-child { color:#ff7414; }
+.hero-aside { width:min(420px,36%); border:1px solid rgba(255,128,38,.42); background:rgba(12,12,13,.82); box-shadow:0 0 22px rgba(255,103,0,.08); }
+.hero-aside-avatar { color:#ff7414; }
+.hero-aside-profile strong,.hero-aside-location strong { color:#f7f4ef; }
+.hero-aside-divider { background:rgba(255,255,255,.3); }
+.below-hero-ribbon { border:0; }
+.ribbon-focus { border-color:rgba(255,255,255,.28); }
+.ribbon-focus:last-of-type { border-right:0; }
+@media (max-width:1000px) {
+  .top-frame { width:calc(100% - 60px); }
+  .hero-card { margin:0; }
+  .hero-copy { left:4%; right:4%; }
+}
+@media (max-width:720px) {
+  .top-frame { width:calc(100% - 34px); margin-top:0; padding:0; }
+  .nav-wrap { height:70px; padding:0 2px; }
+  .brand-logo { width:49px; height:18px; }
+  .brand-name { font-size:12px; }
+  .hero-card { height:700px; min-height:680px; margin:0; }
+  .hero-aside { width:108px; min-height:77px; }
+}
