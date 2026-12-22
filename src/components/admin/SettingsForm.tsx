@@ -103,7 +103,7 @@ export function SettingsForm({ content }: { content: SiteContent }) {
         <Field label="Contact headline"><input name="contact_heading" defaultValue={content.contact_heading} maxLength={140} /></Field>
         <Field label="Contact note"><textarea name="contact_body" defaultValue={content.contact_body} rows={4} maxLength={1200} /></Field>
         <Field label="Closing statement"><textarea name="contact_closing" defaultValue={content.contact_closing} rows={2} maxLength={400} /></Field>
-        <Field label="Social links" hint="One per line: Platform | Full URL"><textarea name="social_links" defaultValue={socials(content.social_links)} rows={4} maxLength={1600} /></Field>
+        <Field label="Social links" hint="One per line: Platform | Full URL. Replace placeholder URLs; blank links stay hidden."><textarea name="social_links" defaultValue={socials(content.social_links)} rows={5} maxLength={2000} /></Field>
       </section>
 
       <section className="cms-panel">

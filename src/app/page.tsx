@@ -4,6 +4,7 @@ import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asteris
 import { Navbar } from "@/components/site/Navbar";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { ContactForm } from "@/components/site/ContactForm";
+import { SocialIcon } from "@/components/site/SocialIcon";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { defaultContent } from "@/lib/defaults";
 import { getPortfolio } from "@/lib/portfolio";
@@ -40,7 +41,7 @@ function ProjectSection({ projects, content }: { projects: PortfolioProject[]; c
       {!cards.length && <p className="work-note">New engineering projects are taking shape.</p>}
       <div className="projects-philosophy" data-reveal>
         <div><span className="section-index">PROJECT PHILOSOPHY</span><h3>{content.project_philosophy_heading}</h3><p>{content.project_philosophy}</p></div>
-        {github && <a href={github} target="_blank" rel="noreferrer">{content.project_philosophy_link}<ArrowUpRight size={16} /></a>}
+        {github && <a href={github} target="_blank" rel="noreferrer"><SocialIcon label="GitHub" className="social-brand-icon" /><span>{content.project_philosophy_link}</span><ArrowUpRight size={16} /></a>}
       </div>
     </section>
   );
@@ -183,7 +184,8 @@ export default async function Home() {
           <div className="contact-card-top"><span className="section-index">03 <span>—</span> YOUR TURN</span><span className="contact-status"><i /> BUILD SOMETHING MEANINGFUL</span></div>
           <div className="contact-main">
             <div className="contact-copy-block"><p className="eyebrow contact-eyebrow">{content.location}</p><h2 id="contact-title">{content.contact_heading}</h2><p className="contact-copy">{content.contact_body}</p>
-              <div className="contact-links"><a href={`mailto:${content.email}`}>{content.email}</a>{content.social_links.map((social) => <a key={`${social.label}-${social.url}`} href={social.url} target="_blank" rel="noreferrer">{social.label} <ArrowUpRight size={13} /></a>)}</div>
+              <a className="contact-email-link" href={`mailto:${content.email}`}>{content.email}</a>
+              <div className="contact-socials" aria-label="Social profiles">{content.social_links.filter((social) => /^https?:\/\//i.test(social.url)).map((social) => <a className="contact-social" key={`${social.label}-${social.url}`} href={social.url} target="_blank" rel="noreferrer" aria-label={`Open ${social.label} profile`}><SocialIcon label={social.label} className="social-brand-icon" /><span>{social.label}</span></a>)}</div>
             </div>
             {content.email && <ContactForm email={content.email} />}
           </div>
@@ -191,7 +193,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="site-footer"><a href="#top" className="footer-brand" aria-label="Back to top">{content.brand}<span>.</span><ArrowUpRight size={14} /></a><span className="footer-made">Engineering ideas into practical solutions.</span><div className="footer-socials">{content.social_links.map((social, index) => <a key={`${social.url}-${index}`} href={social.url} target="_blank" rel="noreferrer">{social.label}<Arrow size={12} /></a>)}{content.email && <a href={`mailto:${content.email}`}>Email<Arrow size={12} /></a>}</div><span className="footer-year">© {new Date().getFullYear()}</span></footer>
+      <footer className="site-footer"><a href="#top" className="footer-brand" aria-label="Back to top">{content.brand}<span>.</span><ArrowUpRight size={14} /></a><span className="footer-made">Engineering ideas into practical solutions.</span><div className="footer-socials">{content.social_links.filter((social) => /^https?:\/\//i.test(social.url)).map((social) => <a key={`${social.url}-${social.label}`} href={social.url} target="_blank" rel="noreferrer" aria-label={`Open ${social.label} profile`}><SocialIcon label={social.label} className="social-brand-icon" /></a>)}{content.email && <a href={`mailto:${content.email}`} aria-label="Email"><Arrow size={12} /></a>}</div><span className="footer-year">© {new Date().getFullYear()}</span></footer>
       <RevealObserver />
     </main>
   );
