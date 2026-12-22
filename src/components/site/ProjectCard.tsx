@@ -9,27 +9,24 @@ const abstractArt: Record<string, string> = {
 };
 
 function ProjectArtwork({ project }: { project: PortfolioProject }) {
-  if (project.cover_image_url) {
-    return (
-      <div className="project-art project-art--image">
-        <Image src={project.cover_image_url} alt={`${project.title} project cover`} fill sizes="(max-width: 760px) 90vw, 40vw" unoptimized />
-        <span className="project-image-overlay" aria-hidden="true" />
-        <span className="art-caption">A closer look</span>
-      </div>
-    );
-  }
   return (
     <div className={`project-art ${abstractArt[project.slug] ?? "project-art--default"}`} style={{ "--accent": project.accent } as React.CSSProperties} aria-label={`${project.title} artwork`}>
       <span className="art-orbit art-orbit--one" aria-hidden="true" />
       <span className="art-orbit art-orbit--two" aria-hidden="true" />
-      <span className="art-window">
+      <span className={`art-window${project.cover_image_url ? " art-window--image" : ""}`}>
         <span className="art-window-top"><i /><i /><i /><span>PROJECT / {project.year || "01"}</span></span>
-        <span className="art-window-body">
-          <span className="art-window-kicker">{project.category}</span>
-          <span className="art-window-title">{project.title}<span>.</span></span>
-          <span className="art-window-rule" />
-          <span className="art-window-dot"><ArrowUpRight size={18} /></span>
-        </span>
+        {project.cover_image_url ? (
+          <span className="art-window-body art-window-body--image">
+            <Image src={project.cover_image_url} alt={`${project.title} project cover`} fill sizes="(max-width: 760px) 90vw, 40vw" unoptimized className="art-window-image" />
+          </span>
+        ) : (
+          <span className="art-window-body">
+            <span className="art-window-kicker">{project.category}</span>
+            <span className="art-window-title">{project.title}<span>.</span></span>
+            <span className="art-window-rule" />
+            <span className="art-window-dot"><ArrowUpRight size={18} /></span>
+          </span>
+        )}
       </span>
       <span className="art-index">SELECTED&nbsp;—&nbsp;{String(project.sort_order).padStart(2, "0")}</span>
     </div>

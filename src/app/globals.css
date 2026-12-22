@@ -1079,3 +1079,45 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .hero-aside-experience small { font-size:8px; }
   .hero-aside-caption { font-size:13px; }
 }
+
+/* Make small public-page labels and supporting copy readable at every viewport. */
+.portfolio-page .intro-greeting { font-size:22px; }
+.portfolio-page .hero-pill { font-size:12px; }
+.portfolio-page .hero-stage-caption { font-size:10px; }
+.portfolio-page .section-index { font-size:10px; }
+.portfolio-page .about-stamp span { font-size:10px; }
+.portfolio-page .about-copy > p { font-size:15px; }
+.portfolio-page .focus-list li { font-size:12px; }
+.portfolio-page .focus-list li span { font-size:10px; }
+.portfolio-page .about-bottom-mark { font-size:10px; }
+.portfolio-page .section-heading > p { font-size:14px; }
+.portfolio-page .art-window-top > span { font-size:9px; }
+.portfolio-page .art-window-kicker { font-size:10px; }
+.portfolio-page .art-index { font-size:9px; }
+.portfolio-page .project-category { font-size:10px; }
+.portfolio-page .project-description { font-size:14px; }
+.portfolio-page .tag-list li { font-size:10px; }
+.portfolio-page .project-number { font-size:12px; }
+.portfolio-page .services-intro > p { font-size:14px; }
+.portfolio-page .text-link { font-size:12px; }
+.portfolio-page .service-number { font-size:10px; }
+.portfolio-page .service-item p { font-size:13px; }
+.portfolio-page .contact-status { font-size:10px; }
+.portfolio-page .contact-eyebrow { font-size:10px; }
+.portfolio-page .contact-copy { font-size:14px; }
+.portfolio-page .contact-email { font-size:13px; }
+.portfolio-page .contact-bottom { font-size:9px; }
+.portfolio-page .footer-made,
+.portfolio-page .footer-socials a,
+.portfolio-page .footer-year { font-size:11px; }
+.art-window--image { display:flex; flex-direction:column; }
+.art-window--image .art-window-top { flex:0 0 24px; }
+.art-window-body--image { display:block; flex:1; min-height:0; padding:0; overflow:hidden; }
+.art-window-image { object-fit:cover; transition:transform .7s var(--ease); }
+.project-art-link:hover .art-window-image { transform:scale(1.04); }
+@media (max-width:720px) {
+  .portfolio-page .intro-greeting { font-size:22px; }
+  .portfolio-page .section-heading > p { font-size:13px; }
+  .portfolio-page .project-description { font-size:13px; }
+  .portfolio-page .service-item p { font-size:13px; }
+}
