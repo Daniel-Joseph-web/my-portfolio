@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, Code2, Cpu } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { ContactForm } from "@/components/site/ContactForm";
@@ -150,14 +150,12 @@ export default async function Home() {
             <div className="hero-person">
               <Image src={content.portrait_url || "/images/portrait-cutout.png"} alt="Portrait of Joseph" fill priority sizes="(max-width: 760px) 92vw, 58vw" unoptimized className="hero-person-image" />
             </div>
-            <span className="hero-pill hero-pill--left"><Code2 size={16} /> Web Design</span>
-            <span className="hero-pill hero-pill--right"><Cpu size={15} /> Web Development</span>
           </div>
           <div className="hero-copy">
             <div className="hero-intro"><span className="intro-greeting">Hey, I&apos;m <strong>Joseph</strong>.</span><h1 id="hero-title">{content.hero_title.split("\n").map((line, i) => <span key={`${line}-${i}`}>{line}</span>)}</h1><p>{content.hero_description}</p><a href="#work" className="hero-scroll-link"><span>Get to know my work</span><span className="scroll-icon"><ArrowDown size={14} /></span></a></div>
             <div className="hero-aside" aria-label="Over five years engineering products">
               <span className="hero-aside-kicker">EXPERIENCE</span>
-              <span className="hero-aside-experience"><strong>5+</strong><small>YEARS</small></span>
+              <span className="hero-aside-experience"><strong>2+</strong><small>YEARS</small></span>
               <p className="hero-aside-caption">Engineering Products</p>
             </div>
           </div>
