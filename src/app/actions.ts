@@ -77,6 +77,9 @@ export async function saveSiteSettings(formData: FormData) {
     hero_eyebrow: field(formData, "hero_eyebrow"),
     hero_title: field(formData, "hero_title"),
     hero_description: field(formData, "hero_description"),
+    hero_experience_value: field(formData, "hero_experience_value"),
+    hero_experience_unit: field(formData, "hero_experience_unit"),
+    hero_experience_caption: field(formData, "hero_experience_caption"),
     availability: field(formData, "availability"),
     portrait_url: field(formData, "portrait_url"),
     about_heading: field(formData, "about_heading"),
@@ -123,7 +126,7 @@ export async function saveSiteSettings(formData: FormData) {
     location: field(formData, "location"),
   };
 
-  const boundedInputs: [string, number][] = [["brand", 100], ["hero_title", 180], ["about_body", 5000], ["about_drives", 1000], ["projects_intro", 1000], ["project_philosophy", 1000], ["skills", 6000], ["skills_approach", 1200], ["experience", 6000], ["experience_intro", 1200], ["experience_looking_for", 1200], ["education", 3000], ["lab_activities", 4000], ["lab_focus", 1500], ["lab_note", 1200], ["services", 3000], ["testimonials", 3000], ["articles", 3000], ["social_links", 2000], ["contact_body", 1200], ["contact_closing", 400]];
+  const boundedInputs: [string, number][] = [["brand", 100], ["hero_experience_value", 20], ["hero_experience_unit", 24], ["hero_experience_caption", 100], ["hero_title", 180], ["about_body", 5000], ["about_drives", 1000], ["projects_intro", 1000], ["project_philosophy", 1000], ["skills", 6000], ["skills_approach", 1200], ["experience", 6000], ["experience_intro", 1200], ["experience_looking_for", 1200], ["education", 3000], ["lab_activities", 4000], ["lab_focus", 1500], ["lab_note", 1200], ["services", 3000], ["testimonials", 3000], ["articles", 3000], ["social_links", 2000], ["contact_body", 1200], ["contact_closing", 400]];
   if (boundedInputs.some(([name, limit]) => field(formData, name).length > limit)) {
     redirect("/admin/settings?message=Some%20content%20is%20longer%20than%20the%20allowed%20limit");
   }

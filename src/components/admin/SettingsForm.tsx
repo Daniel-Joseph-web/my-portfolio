@@ -33,6 +33,8 @@ export function SettingsForm({ content }: { content: SiteContent }) {
         <Field label="Eyebrow"><input name="hero_eyebrow" defaultValue={content.hero_eyebrow} maxLength={100} /></Field>
         <Field label="Hero headline" hint="A line break makes a new line"><textarea name="hero_title" defaultValue={content.hero_title} rows={3} maxLength={180} required /></Field>
         <Field label="One-line introduction"><textarea name="hero_description" defaultValue={content.hero_description} rows={2} maxLength={260} /></Field>
+        <div className="cms-fields-grid"><Field label="Experience figure"><input name="hero_experience_value" defaultValue={content.hero_experience_value} maxLength={20} required /></Field><Field label="Figure unit"><input name="hero_experience_unit" defaultValue={content.hero_experience_unit} maxLength={24} required /></Field></div>
+        <Field label="Experience caption"><input name="hero_experience_caption" defaultValue={content.hero_experience_caption} maxLength={100} required /></Field>
         <Field label="Availability"><input name="availability" defaultValue={content.availability} maxLength={140} /></Field>
         <Field label="Portrait URL"><input name="portrait_url" value={portrait} onChange={(event) => setPortrait(event.target.value)} maxLength={2048} /></Field>
         <MediaUpload onUploaded={setPortrait} />

@@ -47,6 +47,9 @@ export type SiteContent = {
   hero_eyebrow: string;
   hero_title: string;
   hero_description: string;
+  hero_experience_value: string;
+  hero_experience_unit: string;
+  hero_experience_caption: string;
   availability: string;
   portrait_url: string;
   about_heading: string;
