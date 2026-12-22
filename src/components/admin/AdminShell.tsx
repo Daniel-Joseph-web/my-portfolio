@@ -13,7 +13,7 @@ const nav = [
   { href: "/admin/settings", label: "Site content", icon: Settings2, exact: false },
 ];
 
-export function AdminShell({ children, name }: { children: ReactNode; name: string }) {
+export function AdminShell({ children, name, preview = false }: { children: ReactNode; name: string; preview?: boolean }) {
   const pathname = usePathname();
   return (
     <div className="admin-frame">
@@ -22,7 +22,8 @@ export function AdminShell({ children, name }: { children: ReactNode; name: stri
         <p className="admin-label">WORKSPACE</p>
         <nav className="admin-nav" aria-label="CMS navigation">
           {nav.map(({ href, label, icon: Icon, exact }) => {
-            const active = exact ? pathname === href : pathname.startsWith(href);
+            const active = preview ? exact : exact ? pathname === href : pathname.startsWith(href);
+            if (preview) return <span key={href} className={`${active ? "active" : ""} admin-nav-disabled`} aria-disabled="true"><Icon size={17} strokeWidth={1.8} />{label}{active && <span className="admin-nav-active" />}</span>;
             return <Link key={href} href={href} className={active ? "active" : ""}><Icon size={17} strokeWidth={1.8} />{label}{active && <span className="admin-nav-active" />}</Link>;
           })}
         </nav>
@@ -33,8 +34,8 @@ export function AdminShell({ children, name }: { children: ReactNode; name: stri
       </aside>
       <div className="admin-main-column">
         <header className="admin-topbar">
-          <span><span className="status-dot" /> PRIVATE WORKSPACE</span>
-          <div className="admin-top-actions"><Link href="/" target="_blank"><PanelTop size={15} /> View live portfolio <ArrowLeft size={14} className="admin-view-arrow" /></Link><form action={signOutAdmin}><button type="submit" aria-label="Sign out"><LogOut size={16} /></button></form></div>
+          <span><span className="status-dot" /> {preview ? "READ-ONLY DESIGN PREVIEW" : "PRIVATE WORKSPACE"}</span>
+          <div className="admin-top-actions"><Link href="/" target="_blank"><PanelTop size={15} /> View live portfolio <ArrowLeft size={14} className="admin-view-arrow" /></Link>{preview ? <Link className="admin-preview-exit" href="/admin/sign-in">Exit preview</Link> : <form action={signOutAdmin}><button type="submit" aria-label="Sign out"><LogOut size={16} /></button></form>}</div>
         </header>
         <main className="admin-main">{children}</main>
       </div>

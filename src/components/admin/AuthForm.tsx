@@ -22,6 +22,7 @@ export function AuthForm({ setup, message }: { setup: boolean; message?: string 
           <label className="cms-field"><span className="cms-field-label">{setup ? "Create a password" : "Password"}{setup && <span className="cms-field-hint">At least 12 characters</span>}</span><span className="password-field"><input type={showPassword ? "text" : "password"} name="password" placeholder={setup ? "Choose something secure" : "Your password"} autoComplete={setup ? "new-password" : "current-password"} minLength={setup ? 12 : 1} maxLength={128} required /><button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((value) => !value)}>{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></span></label>
           <button type="submit" className="button button--primary auth-submit">{setup ? "Create my account" : "Sign in to your studio"}<ArrowRight size={17} /></button>
         </form>
+        {!setup && <p className="auth-demo-link">Just looking? <Link href="/admin/preview">Preview the dashboard <ArrowRight size={14} /></Link></p>}
         {setup ? <p className="auth-switch">Already set up? <Link href="/admin/sign-in">Sign in <ArrowRight size={13} /></Link></p> : <p className="auth-switch">First visit? <Link href="/admin/setup">Create the owner account <ArrowRight size={13} /></Link></p>}
         <div className="auth-security"><LockKeyhole size={14} /><span>Owner-only access, verified on the server and in the database.</span></div>
       </section>
