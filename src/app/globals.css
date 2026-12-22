@@ -1322,3 +1322,21 @@ a.article-row:hover > svg { transform:translate(2px,-2px); }
 .projects-grid .project-card--2,.projects-grid .project-card--3 { grid-column:auto; margin-top:0; }
 .skills-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); }
 .education-grid,.testimonials-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+
+/* Frosted-glass Engineer watermark, layered behind the portrait. */
+.hero-ghost-word {
+  z-index:1;
+  color:rgba(231,243,255,.3);
+  background:linear-gradient(180deg,rgba(249,252,255,.76) 0%,rgba(183,211,231,.24) 42%,rgba(246,250,255,.58) 70%,rgba(169,193,215,.18) 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1px rgba(222,238,250,.35);
+  text-shadow:0 0 14px rgba(174,215,255,.3),0 0 38px rgba(255,255,255,.1);
+  filter:drop-shadow(0 5px 16px rgba(117,169,202,.18));
+}
+.hero-person { z-index:3; }
+@media (max-width:720px) {
+  .hero-ghost-word { top:12%; z-index:1; }
+  .hero-person { bottom:31%; translate:-50% 0; z-index:3; }
+}
