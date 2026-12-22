@@ -1304,3 +1304,21 @@ a.article-row:hover > svg { transform:translate(2px,-2px); }
   .nav-wrap .site-nav a.nav-cta { width:100%; min-height:44px; margin:0; padding:10px 12px; border:1px solid #414344; border-radius:8px; background:linear-gradient(180deg,#2a2b2c 0%,#1d1e1f 52%,#151617 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(0,0,0,.7),0 2px 0 #080808; color:#c8c8c8; font-size:14px; }
   .nav-wrap .site-nav a.nav-cta.is-active { border-color:#ff7900; background:linear-gradient(180deg,rgba(255,121,0,.16),rgba(255,121,0,.05)),linear-gradient(180deg,#28292a,#171819); color:#ff7900; }
 }
+
+/* Re-entering the viewport replays section and card motion in both scroll directions. */
+@keyframes subsection-heading-reveal {
+  from { opacity:0; clip-path:inset(0 0 72% 0); transform:translate3d(0,.32em,0); }
+  to { opacity:1; clip-path:inset(0); transform:translate3d(0,0,0); }
+}
+.about-content h2,.section-heading h2,.details-heading h2,.experience-heading h2,.lab-heading h2,.services-intro h2,.contact-copy-block h2 {
+  opacity:0;
+  clip-path:inset(0 0 72% 0);
+  transform:translate3d(0,.32em,0);
+}
+.about-content.is-visible h2,.section-heading.is-visible h2,.details-heading.is-visible h2,.experience-heading.is-visible h2,.lab-heading.is-visible h2,.services-intro.is-visible h2,.contact-card.is-visible .contact-copy-block h2 {
+  animation:subsection-heading-reveal .72s cubic-bezier(.2,.7,.2,1) both;
+}
+.projects-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr)); align-items:start; gap:36px 24px; }
+.projects-grid .project-card--2,.projects-grid .project-card--3 { grid-column:auto; margin-top:0; }
+.skills-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); }
+.education-grid,.testimonials-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
