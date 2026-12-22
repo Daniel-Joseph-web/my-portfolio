@@ -52,6 +52,65 @@ function Services({ content }: { content: SiteContent }) {
   );
 }
 
+function SkillsSection({ groups }: { groups: SiteContent["skills"] }) {
+  if (!groups.length) return null;
+  return (
+    <section className="skills-section section-wrap" id="skills" aria-labelledby="skills-title">
+      <div className="details-heading" data-reveal><span className="section-index">THE TOOLKIT</span><h2 id="skills-title">Different tools.<br /><em>One thoughtful approach.</em></h2><p>Areas I work across, grounded in real projects and practical problem-solving.</p></div>
+      <div className="skills-grid">
+        {groups.map((group, index) => <article className="skill-card" key={group.title} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}><span className="skill-card-index">0{index + 1}</span><h3>{group.title}</h3><ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}
+      </div>
+    </section>
+  );
+}
+
+function ExperienceSection({ entries, resumeUrl }: { entries: SiteContent["experience"]; resumeUrl: string }) {
+  if (!entries.length && !resumeUrl) return null;
+  return (
+    <section className="experience-section section-wrap" id="experience" aria-labelledby="experience-title">
+      <div className="details-heading details-heading--inline" data-reveal><span className="section-index">EXPERIENCE & PRACTICE</span><h2 id="experience-title">Built through <em>doing.</em></h2></div>
+      <div className="experience-list">
+        {entries.map((entry, index) => <article className="experience-item" key={`${entry.role}-${entry.period}-${index}`} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}><span className="experience-period">{entry.period}</span><div className="experience-copy"><h3>{entry.role}</h3>{entry.organization && <p className="experience-organization">{entry.organization}</p>}<p>{entry.summary}</p></div><span className="experience-mark" aria-hidden="true"><Asterisk size={22} /></span></article>)}
+      </div>
+      {resumeUrl.startsWith("https://") && <a className="resume-link" href={resumeUrl} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={15} /></a>}
+    </section>
+  );
+}
+
+function EducationSection({ entries }: { entries: SiteContent["education"] }) {
+  if (!entries.length) return null;
+  return (
+    <section className="education-section section-wrap" id="education" aria-labelledby="education-title">
+      <div className="details-heading" data-reveal><span className="section-index">EDUCATION & CERTIFICATIONS</span><h2 id="education-title">The learning <em>behind the work.</em></h2></div>
+      <div className="education-grid">{entries.map((entry, index) => <article className="education-card" key={`${entry.qualification}-${entry.institution}-${index}`} data-reveal><span>{entry.period}</span><h3>{entry.qualification}</h3><p className="education-institution">{entry.institution}</p>{entry.details && <p>{entry.details}</p>}</article>)}</div>
+    </section>
+  );
+}
+
+function TestimonialsSection({ entries }: { entries: SiteContent["testimonials"] }) {
+  if (!entries.length) return null;
+  return (
+    <section className="testimonials-section section-wrap" id="testimonials" aria-labelledby="testimonials-title">
+      <div className="details-heading" data-reveal><span className="section-index">KIND WORDS</span><h2 id="testimonials-title">Good work is <em>shared work.</em></h2></div>
+      <div className="testimonials-grid">{entries.map((entry, index) => <blockquote className="testimonial-card" key={`${entry.author}-${index}`} data-reveal><span className="quote-mark" aria-hidden="true">“</span><p>{entry.quote}</p><footer><strong>{entry.author}</strong>{entry.role && <span>{entry.role}</span>}</footer></blockquote>)}</div>
+    </section>
+  );
+}
+
+function ArticlesSection({ entries }: { entries: SiteContent["articles"] }) {
+  if (!entries.length) return null;
+  return (
+    <section className="articles-section section-wrap" id="writing" aria-labelledby="writing-title">
+      <div className="details-heading details-heading--inline" data-reveal><span className="section-index">NOTES & WRITING</span><h2 id="writing-title">Ideas worth <em>sharing.</em></h2></div>
+      <div className="articles-list">{entries.map((entry, index) => {
+        const safeUrl = /^https?:\/\//i.test(entry.url) ? entry.url : "";
+        const content = <><span className="article-year">{entry.year || "NOTE"}</span><span className="article-copy"><strong>{entry.title}</strong>{entry.summary && <small>{entry.summary}</small>}</span><ArrowUpRight size={18} /></>;
+        return safeUrl ? <a className="article-row" key={`${entry.title}-${index}`} href={safeUrl} target="_blank" rel="noreferrer" data-reveal>{content}</a> : <div className="article-row" key={`${entry.title}-${index}`} data-reveal>{content}</div>;
+      })}</div>
+    </section>
+  );
+}
+
 export default async function Home() {
   const { content, projects, configured, published } = await getPortfolio();
   if (configured && !published) {
@@ -89,7 +148,12 @@ export default async function Home() {
       </section>
 
       <ProjectSection projects={projects} />
+      <SkillsSection groups={content.skills} />
+      <ExperienceSection entries={content.experience} resumeUrl={content.resume_url} />
+      <EducationSection entries={content.education} />
       <Services content={content} />
+      <ArticlesSection entries={content.articles} />
+      <TestimonialsSection entries={content.testimonials} />
 
       <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
         <div className="contact-card" data-reveal><span className="contact-spark contact-spark--one"><Asterisk size={64} strokeWidth={0.8} /></span><span className="contact-spark contact-spark--two"><Asterisk size={25} strokeWidth={1} /></span>

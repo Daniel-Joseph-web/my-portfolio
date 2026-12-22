@@ -8,8 +8,10 @@ import { useEffect, useState } from "react";
 const links = [
   { href: "#top", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
+  { href: "#skills", label: "Skills" },
+  { href: "#experience", label: "Experience" },
   { href: "#work", label: "Works" },
+  { href: "#services", label: "Services" },
 ];
 
 export function Navbar({ brand }: { brand: string }) {

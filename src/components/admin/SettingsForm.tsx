@@ -9,6 +9,11 @@ import { SaveButton } from "@/components/admin/SaveButton";
 const lines = (items: string[]) => items.join("\n");
 const cards = (items: { title: string; description: string }[]) => items.map(({ title, description }) => `${title} | ${description}`).join("\n");
 const socials = (items: { label: string; url: string }[]) => items.map(({ label, url }) => `${label} | ${url}`).join("\n");
+const skillGroups = (items: SiteContent["skills"]) => items.map(({ title, items: skills }) => `${title} | ${skills.join(", ")}`).join("\n");
+const experienceEntries = (items: SiteContent["experience"]) => items.map(({ period, role, organization, summary }) => `${period} | ${role} | ${organization} | ${summary}`).join("\n");
+const educationEntries = (items: SiteContent["education"]) => items.map(({ qualification, institution, period, details }) => `${qualification} | ${institution} | ${period} | ${details}`).join("\n");
+const testimonials = (items: SiteContent["testimonials"]) => items.map(({ quote, author, role }) => `${quote} | ${author} | ${role}`).join("\n");
+const articles = (items: SiteContent["articles"]) => items.map(({ title, summary, url, year }) => `${title} | ${summary} | ${url} | ${year}`).join("\n");
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return <label className="cms-field"><span className="cms-field-label">{label}{hint && <span className="cms-field-hint">{hint}</span>}</span>{children}</label>;
@@ -41,7 +46,21 @@ export function SettingsForm({ content }: { content: SiteContent }) {
       </section>
 
       <section className="cms-panel">
-        <div className="cms-panel-head"><span className="cms-step">03</span><div><h2>Say hello</h2><p>Make it easy for the right people to get in touch.</p></div></div>
+        <div className="cms-panel-head"><span className="cms-step">03</span><div><h2>Skills & experience</h2><p>Use real skills and roles; one entry per line. These lists can be changed anytime.</p></div></div>
+        <Field label="Skill groups" hint="Category | comma-separated skills"><textarea name="skills" defaultValue={skillGroups(content.skills)} rows={5} maxLength={2400} /></Field>
+        <Field label="Experience" hint="Period | Role | Organization/context (optional) | Summary"><textarea name="experience" defaultValue={experienceEntries(content.experience)} rows={4} maxLength={3000} /></Field>
+        <Field label="Résumé / CV link" hint="Optional; use a public https link"><input type="url" name="resume_url" defaultValue={content.resume_url} maxLength={2048} placeholder="https://…" /></Field>
+      </section>
+
+      <section className="cms-panel">
+        <div className="cms-panel-head"><span className="cms-step">04</span><div><h2>Education, testimonials & writing</h2><p>These sections stay off the public page until you add entries.</p></div></div>
+        <Field label="Education & certifications" hint="Qualification | Institution | Period | Details"><textarea name="education" defaultValue={educationEntries(content.education)} rows={3} maxLength={2400} /></Field>
+        <Field label="Testimonials" hint="Quote | Name | Role/company. Use approved quotes only."><textarea name="testimonials" defaultValue={testimonials(content.testimonials)} rows={3} maxLength={3000} /></Field>
+        <Field label="Articles & notes" hint="Title | Summary | Public URL | Year"><textarea name="articles" defaultValue={articles(content.articles)} rows={3} maxLength={3000} /></Field>
+      </section>
+
+      <section className="cms-panel">
+        <div className="cms-panel-head"><span className="cms-step">05</span><div><h2>Say hello</h2><p>Make it easy for the right people to get in touch.</p></div></div>
         <div className="cms-fields-grid"><Field label="Email"><input type="email" name="email" defaultValue={content.email} maxLength={254} /></Field><Field label="Location"><input name="location" defaultValue={content.location} maxLength={100} /></Field></div>
         <Field label="Contact headline"><input name="contact_heading" defaultValue={content.contact_heading} maxLength={140} /></Field>
         <Field label="Contact note"><textarea name="contact_body" defaultValue={content.contact_body} rows={3} maxLength={1000} /></Field>
@@ -49,7 +68,7 @@ export function SettingsForm({ content }: { content: SiteContent }) {
       </section>
 
       <section className="cms-panel">
-        <div className="cms-panel-head"><span className="cms-step">04</span><div><h2>Browser & search</h2><p>A clear title and description help search engines describe your site.</p></div></div>
+        <div className="cms-panel-head"><span className="cms-step">06</span><div><h2>Browser & search</h2><p>A clear title and description help search engines describe your site.</p></div></div>
         <Field label="Browser title"><input name="site_title" defaultValue={content.site_title} maxLength={140} /></Field>
         <Field label="Short description"><textarea name="site_description" defaultValue={content.site_description} rows={2} maxLength={260} /></Field>
       </section>

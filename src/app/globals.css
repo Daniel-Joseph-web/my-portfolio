@@ -245,7 +245,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 .nav-wrap.is-scrolled .brand { gap:8px; padding:0 5px; }
 .nav-wrap.is-scrolled .brand-logo { width:48px; height:17px; }
 .nav-wrap.is-scrolled .brand-name { font-size:11px; }
-.nav-wrap.is-scrolled .site-nav { grid-template-columns:repeat(4,minmax(52px,1fr)); gap:5px; }
+.nav-wrap.is-scrolled .site-nav { grid-template-columns:repeat(6,minmax(48px,1fr)); gap:5px; }
 .nav-wrap.is-scrolled .site-nav a {
   min-height:36px;
   padding:5px 7px;
@@ -283,7 +283,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 @media (min-width:721px) and (max-width:900px) {
   .nav-wrap.is-scrolled { grid-template-columns:auto minmax(0,1fr); width:calc(100% - 24px); gap:7px; }
   .nav-wrap.is-scrolled .nav-cta { display:none; }
-  .nav-wrap.is-scrolled .site-nav { grid-template-columns:repeat(4,minmax(45px,1fr)); }
+  .nav-wrap.is-scrolled .site-nav { grid-template-columns:repeat(6,minmax(40px,1fr)); }
 }
 @media (max-width:720px) {
   .nav-wrap.is-scrolled { min-height:52px; padding:5px 6px; gap:6px; border-radius:13px; }
@@ -436,7 +436,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   min-width:0;
   padding:0;
   display:grid;
-  grid-template-columns:repeat(4,minmax(64px,1fr));
+  grid-template-columns:repeat(6,minmax(50px,1fr));
   gap:6px;
 }
 .nav-wrap.is-scrolled .site-nav a {
@@ -1120,4 +1120,70 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .portfolio-page .section-heading > p { font-size:13px; }
   .portfolio-page .project-description { font-size:13px; }
   .portfolio-page .service-item p { font-size:13px; }
+}
+
+.skills-section,.experience-section,.education-section,.testimonials-section,.articles-section { border-top:1px solid rgba(255,255,255,.13); }
+.skills-section { display:grid; grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr); gap:clamp(28px,6vw,82px); padding-block:88px; }
+.details-heading { max-width:510px; }
+.details-heading .section-index { color:rgba(240,237,246,.56); }
+.details-heading h2 { margin:13px 0 0; color:#f3f1f6; font-size:clamp(38px,5vw,64px); line-height:.98; letter-spacing:-.075em; font-weight:570; }
+.details-heading h2 em { color:#ff7414; font-family:Georgia,serif; font-weight:450; }
+.details-heading > p { max-width:365px; margin:14px 0 0; color:rgba(235,232,240,.62); font-size:14px; line-height:1.7; }
+.skills-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; align-self:center; }
+.skill-card { min-height:190px; padding:17px 15px; border:1px solid rgba(255,255,255,.12); border-radius:13px; background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018) 45%,rgba(0,0,0,.16)),#101113; box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 28px rgba(0,0,0,.18); }
+.skill-card-index { color:#ff7414; font-size:11px; font-weight:700; letter-spacing:.12em; }
+.skill-card h3 { margin:22px 0 12px; color:#f4f2f0; font-size:16px; line-height:1.25; letter-spacing:-.04em; }
+.skill-card ul { display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:0; list-style:none; }
+.skill-card li { padding:5px 8px; border:1px solid rgba(255,255,255,.12); border-radius:999px; color:rgba(241,239,244,.75); font-size:11px; line-height:1.25; }
+.experience-section { padding-block:76px 85px; }
+.details-heading--inline { max-width:none; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:28px; }
+.details-heading--inline h2 { margin:0; font-size:clamp(34px,4.8vw,58px); }
+.experience-list { border-top:1px solid rgba(255,255,255,.13); }
+.experience-item { display:grid; grid-template-columns:minmax(105px, .25fr) minmax(0,1fr) 32px; gap:24px; align-items:start; padding:24px 5px; border-bottom:1px solid rgba(255,255,255,.13); }
+.experience-period { padding-top:4px; color:#ff8a35; font-size:13px; font-weight:650; }
+.experience-copy h3 { margin:0; color:#f5f3f2; font-size:20px; font-weight:600; letter-spacing:-.045em; }
+.experience-copy p { max-width:680px; margin:7px 0 0; color:rgba(235,232,240,.65); font-size:14px; line-height:1.65; }
+.experience-copy .experience-organization { margin-top:3px; color:rgba(242,239,245,.48); font-size:12px; }
+.experience-mark { display:grid; width:31px; height:31px; place-items:center; color:#ff7414; border:1px solid rgba(255,116,20,.3); border-radius:50%; }
+.resume-link { display:inline-flex; align-items:center; gap:7px; margin-top:19px; color:#ff8a35; font-size:13px; font-weight:650; }
+.education-section,.testimonials-section,.articles-section { padding-block:78px; }
+.education-grid,.testimonials-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:28px; }
+.education-card,.testimonial-card { margin:0; padding:23px; border:1px solid rgba(255,255,255,.12); border-radius:13px; background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012)),#101113; }
+.education-card > span { color:#ff8a35; font-size:12px; font-weight:650; }
+.education-card h3 { margin:17px 0 5px; color:#f2f0f4; font-size:20px; letter-spacing:-.04em; }
+.education-card p { margin:0; color:rgba(236,233,241,.63); font-size:14px; line-height:1.6; }
+.education-card .education-institution { color:rgba(244,241,247,.84); font-weight:600; }
+.testimonial-card { position:relative; padding:25px 28px; }
+.quote-mark { color:#ff7414; font-family:Georgia,serif; font-size:54px; line-height:.8; }
+.testimonial-card > p { margin:14px 0 22px; color:rgba(246,243,248,.85); font-size:17px; line-height:1.6; }
+.testimonial-card footer { display:grid; gap:4px; color:#f5f2f5; font-size:13px; }
+.testimonial-card footer span { color:rgba(234,230,239,.55); font-size:12px; }
+.articles-list { margin-top:24px; border-top:1px solid rgba(255,255,255,.14); }
+.article-row { min-height:72px; display:grid; grid-template-columns:90px minmax(0,1fr) 22px; align-items:center; gap:18px; padding:13px 4px; border-bottom:1px solid rgba(255,255,255,.14); color:#f2eff3; }
+.article-year { color:#ff8a35; font-size:12px; font-weight:650; }
+.article-copy { display:grid; gap:4px; }
+.article-copy strong { font-size:17px; font-weight:600; letter-spacing:-.035em; }
+.article-copy small { color:rgba(236,232,241,.58); font-size:13px; line-height:1.5; }
+.article-row > svg { color:#ff7414; transition:transform .2s; }
+a.article-row:hover > svg { transform:translate(2px,-2px); }
+@media (max-width:900px) {
+  .skills-section { grid-template-columns:1fr; gap:25px; }
+  .skills-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:620px) {
+  .skills-section { padding-block:60px; }
+  .skills-grid { grid-template-columns:1fr; }
+  .skill-card { min-height:0; padding:16px; }
+  .skill-card h3 { margin:13px 0 10px; }
+  .experience-section,.education-section,.testimonials-section,.articles-section { padding-block:58px; }
+  .details-heading--inline { display:block; }
+  .details-heading--inline h2 { margin-top:10px; }
+  .experience-item { grid-template-columns:1fr 25px; gap:7px 12px; padding:19px 2px; }
+  .experience-period { grid-column:1; font-size:12px; }
+  .experience-copy { grid-column:1; }
+  .experience-mark { grid-column:2; grid-row:1 / span 2; }
+  .education-grid,.testimonials-grid { grid-template-columns:1fr; }
+  .article-row { grid-template-columns:58px minmax(0,1fr) 18px; gap:10px; }
+  .article-copy strong { font-size:15px; }
+  .article-copy small { font-size:12px; }
 }

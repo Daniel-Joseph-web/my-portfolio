@@ -21,6 +21,10 @@ function splitCards(value: string) {
   }).filter((card) => card.title);
 }
 
+function splitRows(value: string) {
+  return splitLines(value).map((line) => line.split("|").map((piece) => piece.trim()));
+}
+
 function fullPath(path: string) {
   revalidatePath(path);
 }
@@ -79,6 +83,12 @@ export async function saveSiteSettings(formData: FormData) {
     about_body: field(formData, "about_body"),
     focus_areas: splitLines(field(formData, "focus_areas")),
     services: splitCards(field(formData, "services")),
+    skills: splitRows(field(formData, "skills")).map(([title = "", items = ""]) => ({ title, items: items.split(",").map((item) => item.trim()).filter(Boolean) })).filter((group) => group.title && group.items.length),
+    experience: splitRows(field(formData, "experience")).map(([period = "", role = "", organization = "", summary = ""]) => ({ period, role, organization, summary })).filter((entry) => entry.role),
+    education: splitRows(field(formData, "education")).map(([qualification = "", institution = "", period = "", details = ""]) => ({ qualification, institution, period, details })).filter((entry) => entry.qualification),
+    testimonials: splitRows(field(formData, "testimonials")).map(([quote = "", author = "", role = ""]) => ({ quote, author, role })).filter((entry) => entry.quote && entry.author),
+    articles: splitRows(field(formData, "articles")).map(([title = "", summary = "", url = "", year = ""]) => ({ title, summary, url, year })).filter((entry) => entry.title),
+    resume_url: field(formData, "resume_url"),
     contact_heading: field(formData, "contact_heading"),
     contact_body: field(formData, "contact_body"),
     email: field(formData, "email"),
@@ -88,8 +98,12 @@ export async function saveSiteSettings(formData: FormData) {
     location: field(formData, "location"),
   };
 
-  if (content.brand.length > 100 || content.hero_title.length > 180 || content.about_body.length > 5000) {
+  if (content.brand.length > 100 || content.hero_title.length > 180 || content.about_body.length > 5000 || field(formData, "skills").length > 2400 || field(formData, "experience").length > 3000 || field(formData, "education").length > 2400 || field(formData, "testimonials").length > 3000 || field(formData, "articles").length > 3000) {
     redirect("/admin/settings?message=Some%20content%20is%20longer%20than%20the%20allowed%20limit");
+  }
+  const resourceLinks = [content.resume_url, ...content.articles.map((article) => article.url)].filter(Boolean);
+  if (resourceLinks.some((url) => !/^https?:\/\//i.test(url) || url.length > 2048)) {
+    redirect("/admin/settings?message=Use%20full%20http%20or%20https%20links%20for%20your%20CV%20and%20articles");
   }
   if (content.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(content.email)) {
     redirect("/admin/settings?message=Please%20enter%20a%20valid%20contact%20email");

@@ -32,6 +32,18 @@ export const defaultContent: SiteContent = {
       description: "Clear, considered interfaces that feel as good as they work.",
     },
   ],
+  skills: [
+    { title: "Software development", items: ["TypeScript", "Next.js", "Product engineering"] },
+    { title: "Embedded systems", items: ["Embedded systems", "Connected devices", "Robotics"] },
+    { title: "AI & intelligent products", items: ["Artificial intelligence", "Video intelligence", "AI products"] },
+  ],
+  experience: [
+    { period: "5+ years", role: "Product engineering", organization: "", summary: "Engineering digital products across software development, embedded systems, and AI." },
+  ],
+  education: [],
+  testimonials: [],
+  articles: [],
+  resume_url: "",
   contact_heading: "Have a good idea?",
   contact_body:
     "I’m always up for a conversation about thoughtful products, interesting problems, and what we could build together.",
