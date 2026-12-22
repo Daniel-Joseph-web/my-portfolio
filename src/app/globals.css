@@ -927,20 +927,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .nav-wrap:not(.is-scrolled) .nav-menu { flex-basis:32px; width:32px; height:32px; }
 }
 
-/* Cinematic reference hero: black depth, orange portal, centered portrait, compact profile. */
+/* Plain black hero backdrop; keep the warmth confined to the portrait lighting. */
+.portfolio-page,.top-frame,.hero-card { background-color:#030303; }
+.top-frame { width:100%; max-width:none; margin:0; padding-top:64px; }
 .hero-card {
+  width:100%;
   height:clamp(650px,min(57vw,calc(100svh - 64px)),790px);
   min-height:650px;
+  margin:0;
   overflow:hidden;
-  background-color:#030303;
-  background-image:
-    radial-gradient(ellipse at 50% 48%,rgba(255,100,0,.18),transparent 35%),
-    radial-gradient(ellipse at 50% 92%,rgba(184,66,0,.1),transparent 48%),
-    linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);
-  background-size:auto,auto,52px 52px,52px 52px;
+  background:#030303;
 }
-.hero-card-grain { display:block; opacity:.035; mix-blend-mode:screen; }
+.hero-card-grain { display:none; }
 .hero-ghost-word {
   top:10%;
   color:#252525;
@@ -950,18 +948,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   line-height:.86;
   text-shadow:none;
   transform:scaleX(.96);
-}
-.hero-tech-lines {
-  position:absolute;
-  z-index:0;
-  inset:0;
-  width:100%;
-  height:100%;
-  fill:none;
-  stroke:rgba(255,106,0,.38);
-  stroke-width:1.2;
-  opacity:.38;
-  pointer-events:none;
 }
 .hero-arch {
   top:8%;
@@ -1012,15 +998,26 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 .hero-person { translate:-50% 2cm; }
 .hero-ghost-word {
   z-index:1;
-  left:50%;
-  width:max-content;
+  left:0;
+  width:100%;
   max-width:none;
-  translate:-50% 0;
+  translate:none;
   transform:none;
   text-align:center;
+  color:#252525;
   font-size:clamp(92px,13vw,178px);
 }
 .hero-person { z-index:3; }
+.hero-person::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:10% -22% 5%;
+  border-radius:50%;
+  background:radial-gradient(ellipse at 50% 48%,rgba(255,100,0,.2),rgba(184,66,0,.08) 38%,transparent 70%);
+  filter:blur(24px);
+  pointer-events:none;
+}
 @media (max-width:720px) {
   .hero-ghost-word { font-size:clamp(50px,13vw,90px); }
   .hero-person { translate:-50% 1cm; }
