@@ -1005,7 +1005,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   transform:none;
   text-align:center;
   color:#252525;
-  font-size:clamp(92px,13vw,178px);
+  font-size:clamp(138px,19.5vw,267px);
+  color:#242424;
+  text-shadow:-1px -1px 0 rgba(255,255,255,.12),1px 1px 0 rgba(0,0,0,.95),0 5px 12px rgba(0,0,0,.8);
 }
 .hero-person { z-index:3; }
 .hero-person::before {
@@ -1022,7 +1024,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .hero-ghost-word { font-size:clamp(50px,13vw,90px); }
   .hero-person { translate:-50% 1cm; }
   .hero-card { height:760px; min-height:720px; }
-  .hero-ghost-word { top:12%; font-size:clamp(56px,14vw,94px); letter-spacing:-.1em; }
+  .hero-ghost-word { top:12%; font-size:clamp(84px,21vw,141px); letter-spacing:-.1em; }
   .hero-arch { top:7%; bottom:34%; width:min(86%,380px); }
   .hero-person { width:min(110%,540px); bottom:25%; }
   .hero-pill { padding:7px 9px; gap:5px; font-size:8px; }
