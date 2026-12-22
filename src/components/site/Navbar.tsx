@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const links = [
   { href: "#top", label: "Home" },
@@ -14,8 +14,21 @@ const links = [
 
 export function Navbar({ brand }: { brand: string }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrollState = () => {
+      const next = window.scrollY > 88;
+      setScrolled((current) => current === next ? current : next);
+      if (!next) setOpen(false);
+    };
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
+
   return (
-    <header className="nav-wrap">
+    <header className={`nav-wrap${scrolled ? " is-scrolled" : ""}`}>
       <Link className="brand" href="/" aria-label={`${brand} home`} onClick={() => setOpen(false)}>
         <Image className="brand-logo" src="/images/daniel-joseph-mark.png" alt="" width={66} height={22} priority />
         <span className="brand-name">{brand}</span>

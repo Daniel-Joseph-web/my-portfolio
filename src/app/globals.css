@@ -328,3 +328,85 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .hero-card { height:700px; min-height:680px; margin:0; }
   .hero-aside { width:108px; min-height:77px; }
 }
+
+/* The wordmark sits naturally over the hero at page top; scrolling reveals the bento navigation. */
+.nav-wrap {
+  position:absolute;
+  z-index:30;
+  top:22px;
+  right:28px;
+  left:28px;
+  width:auto;
+  height:auto;
+  min-height:0;
+  padding:0;
+  border:0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  transition:top .28s ease,width .28s ease,padding .28s ease,background .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.nav-wrap:not(.is-scrolled) .site-nav,
+.nav-wrap:not(.is-scrolled) .nav-cta,
+.nav-wrap:not(.is-scrolled) .nav-menu,
+.nav-wrap:not(.is-scrolled) .nav-scroll-note { display:none !important; }
+.nav-wrap.is-scrolled {
+  position:fixed;
+  top:14px;
+  right:auto;
+  left:50%;
+  translate:-50% 0;
+  width:min(890px,calc(100% - 32px));
+  min-height:72px;
+  padding:9px 10px;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  gap:12px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:18px;
+  background:rgba(9,10,11,.88);
+  box-shadow:0 15px 44px rgba(0,0,0,.45),0 0 30px rgba(255,103,0,.08);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.nav-wrap.is-scrolled .brand { gap:10px; padding:0 8px; }
+.nav-wrap.is-scrolled .brand-logo { width:56px; height:19px; }
+.nav-wrap.is-scrolled .brand-name { font-size:12px; }
+.nav-wrap.is-scrolled .site-nav {
+  min-width:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(64px,1fr));
+  gap:6px;
+}
+.nav-wrap.is-scrolled .site-nav a {
+  min-height:48px;
+  display:grid;
+  place-items:center;
+  padding:7px 9px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:11px;
+  background:rgba(255,255,255,.035);
+  color:rgba(245,243,239,.72);
+  font-size:10px;
+  transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+.nav-wrap.is-scrolled .site-nav a:hover { transform:translateY(-1px); border-color:rgba(255,116,20,.4); background:rgba(255,116,20,.08); color:#fff; }
+.nav-wrap.is-scrolled .site-nav a:first-child { color:#ff7414; border-color:rgba(255,116,20,.34); background:rgba(255,116,20,.08); }
+.nav-wrap.is-scrolled .site-nav a:first-child::after { display:none; }
+.nav-wrap.is-scrolled .nav-cta { min-height:48px; margin:0; padding:4px 5px 4px 13px; gap:9px; border-color:rgba(255,255,255,.2); font-size:10px; }
+.nav-wrap.is-scrolled .nav-cta-icon { width:36px; height:36px; }
+.nav-wrap.is-scrolled .nav-menu,.nav-wrap.is-scrolled .nav-scroll-note { display:none; }
+@media (max-width:720px) {
+  .nav-wrap { top:16px; right:16px; left:16px; }
+  .nav-wrap.is-scrolled { top:10px; width:calc(100% - 20px); min-height:58px; grid-template-columns:minmax(0,1fr) auto; gap:7px; padding:7px; border-radius:15px; }
+  .nav-wrap.is-scrolled .brand { gap:7px; padding:0 5px; }
+  .nav-wrap.is-scrolled .brand-logo { width:42px; height:15px; }
+  .nav-wrap.is-scrolled .brand-name { font-size:10px; }
+  .nav-wrap.is-scrolled .nav-cta { display:none; }
+  .nav-wrap.is-scrolled .nav-menu { width:39px; height:39px; display:grid; place-items:center; border:1px solid rgba(255,116,20,.32); border-radius:11px; background:rgba(255,116,20,.09); color:#ff7414; }
+  .nav-wrap.is-scrolled .site-nav { position:absolute; top:calc(100% + 8px); right:0; left:0; display:none; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; padding:8px; border:1px solid rgba(255,255,255,.14); border-radius:15px; background:rgba(9,10,11,.95); box-shadow:0 16px 40px rgba(0,0,0,.5); }
+  .nav-wrap.is-scrolled .site-nav.is-open { display:grid; }
+  .nav-wrap.is-scrolled .site-nav a,.nav-wrap.is-scrolled .site-nav.is-open a { min-height:54px; padding:8px; border:1px solid rgba(255,255,255,.1); border-radius:11px; background:rgba(255,255,255,.04); font-size:11px; }
+  .nav-wrap.is-scrolled .site-nav .mobile-nav-contact { display:flex !important; grid-column:1/-1; align-items:center; justify-content:space-between; color:#ff7414; }
+}
