@@ -25,11 +25,15 @@ export function AdminShell({ children, name, preview = false }: { children: Reac
   const pathname = usePathname();
   return <div className="admin-frame">
     <aside className="admin-sidebar">
-      <Link className="admin-brand" href="/admin" aria-label="Mechanizo portfolio studio"><Image className="admin-brand-logo" src="/images/daniel-joseph-mark.png" alt="" width={66} height={22} /><span className="admin-brand-copy">MECHANIZO<small>PORTFOLIO STUDIO</small></span></Link>
+      <Link className="admin-brand" href={preview ? "/admin/preview" : "/admin"} aria-label="Mechanizo portfolio studio"><Image className="admin-brand-logo" src="/images/daniel-joseph-mark.png" alt="" width={66} height={22} /><span className="admin-brand-copy">MECHANIZO<small>PORTFOLIO STUDIO</small></span></Link>
       <p className="admin-label">WORKSPACE</p>
       <nav className="admin-nav" aria-label="CMS navigation">{nav.map(({ href, label, icon: Icon, exact }) => {
         const active = exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
-        if (preview) return <span key={href} className={`${active ? "active" : ""} admin-nav-disabled`} aria-disabled="true"><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{active && <span className="admin-nav-active" />}</span>;
+        if (preview) {
+          const previewHref = href === "/admin" ? "/admin/preview" : `/admin/preview${href.slice("/admin".length)}`;
+          const previewActive = href === "/admin" ? pathname === "/admin/preview" : pathname === previewHref;
+          return <Link key={href} href={previewHref} className={`${previewActive ? "active" : ""} admin-nav-preview-link`} aria-current={previewActive ? "page" : undefined}><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{previewActive && <span className="admin-nav-active" />}</Link>;
+        }
         return <Link key={href} href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}><Icon size={17} strokeWidth={1.8} /><span>{label}</span>{active && <span className="admin-nav-active" />}</Link>;
       })}</nav>
       <div className="admin-sidebar-bottom"><div className="admin-support"><span className="support-icon"><ChartNoAxesCombined size={17} /></span><strong>Built for your work.</strong><p>Projects, experiments and details live in one secure place.</p></div><div className="admin-person"><span className="admin-avatar">{name.trim().charAt(0).toUpperCase() || "D"}</span><span className="admin-person-info"><strong>{name}</strong><small>PORTFOLIO OWNER</small></span></div></div>
