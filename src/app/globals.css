@@ -1300,6 +1300,7 @@ a.article-row:hover > svg { transform:translate(2px,-2px); }
 .nav-wrap .site-nav a.nav-cta.is-active { border-color:#ff7900; color:#ff7900; }
 .nav-wrap .site-nav a.nav-cta .nav-cta-icon { flex:0 0 26px; width:26px; height:26px; }
 @media (max-width:1150px) {
+  .nav-wrap:not(.is-scrolled) .site-nav a.nav-cta { display:flex !important; }
   .nav-wrap .site-nav a.nav-cta { width:100%; min-height:44px; margin:0; padding:10px 12px; border:1px solid #414344; border-radius:8px; background:linear-gradient(180deg,#2a2b2c 0%,#1d1e1f 52%,#151617 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(0,0,0,.7),0 2px 0 #080808; color:#c8c8c8; font-size:14px; }
   .nav-wrap .site-nav a.nav-cta.is-active { border-color:#ff7900; background:linear-gradient(180deg,rgba(255,121,0,.16),rgba(255,121,0,.05)),linear-gradient(180deg,#28292a,#171819); color:#ff7900; }
 }
