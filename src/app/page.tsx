@@ -66,9 +66,8 @@ export default async function Home() {
         <section className="hero-card" aria-labelledby="hero-title">
           <span className="hero-card-grain" aria-hidden="true" />
           <div className="hero-stage">
-            <p className="hero-ghost-word" aria-hidden="true">DEVELOPER</p>
+            <p className="hero-ghost-word" aria-hidden="true">ENGINEER</p>
             <svg className="hero-tech-lines" viewBox="0 0 1440 820" preserveAspectRatio="none" aria-hidden="true"><path d="M0 398H118L153 432H258" /><path d="M1174 472H1316L1440 346" /><path d="M1434 0V156" /></svg>
-            <div className="hero-arch" aria-hidden="true"><span className="hero-arch-glow" /><span className="hero-arch-ring" /></div>
             <div className="hero-person">
               <Image src={content.portrait_url || "/images/portrait-cutout.png"} alt="Portrait of Joseph" fill priority sizes="(max-width: 760px) 92vw, 58vw" unoptimized className="hero-person-image" />
             </div>

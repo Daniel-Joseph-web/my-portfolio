@@ -1009,7 +1009,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .hero-pill--right { right:10%; }
   .hero-aside { width:min(350px,41%); min-height:96px; padding:12px; }
 }
+.hero-person { translate:-50% 2cm; }
 @media (max-width:720px) {
+  .hero-person { translate:-50% 1cm; }
   .hero-card { height:760px; min-height:720px; }
   .hero-ghost-word { top:12%; font-size:clamp(56px,14vw,94px); letter-spacing:-.1em; }
   .hero-arch { top:7%; bottom:34%; width:min(86%,380px); }
