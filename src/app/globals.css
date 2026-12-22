@@ -619,16 +619,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   white-space:nowrap;
   transition:color .18s ease;
 }
-.nav-wrap .site-nav a:hover,.nav-wrap .site-nav a:first-child { color:#ff7414; }
-.nav-wrap .site-nav a:first-child::after {
-  content:"";
-  position:absolute;
-  right:0;
-  bottom:4px;
-  left:0;
-  height:1px;
-  background:#ff7414;
-}
 .nav-wrap .nav-cta {
   min-height:32px;
   margin:0;
@@ -792,6 +782,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   transition:transform .22s ease;
 }
 .nav-wrap .site-nav a:hover,.nav-wrap .site-nav a:focus-visible,.nav-wrap .site-nav a.is-active { color:#ff7900; }
+.nav-wrap .site-nav a:not(.is-active):hover { color:#e4e4e4; }
 .nav-wrap .site-nav a:hover::after,.nav-wrap .site-nav a:focus-visible::after,.nav-wrap .site-nav a.is-active::after { transform:translateX(-50%) scaleX(1); }
 .nav-wrap .nav-cta[aria-current="location"] { border-color:#ff7900; color:#ff7900; }
 .nav-wrap .nav-cta {
