@@ -470,3 +470,50 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .nav-wrap.is-scrolled .site-nav a,.nav-wrap.is-scrolled .site-nav.is-open a { min-height:54px; padding:8px; border:1px solid rgba(255,255,255,.1); border-radius:11px; background:rgba(255,255,255,.04); font-size:11px; }
   .nav-wrap.is-scrolled .site-nav .mobile-nav-contact { display:flex !important; grid-column:1/-1; align-items:center; justify-content:space-between; color:#ff7414; }
 }
+
+/* Final compact navigation sizing: tactile controls without oversized tiles. */
+.nav-wrap.is-scrolled {
+  width:max-content;
+  max-width:calc(100% - 28px);
+  min-height:48px;
+  padding:5px 7px;
+  grid-template-columns:auto auto auto;
+  gap:7px;
+  border-radius:14px;
+}
+.nav-wrap.is-scrolled .brand { gap:6px; padding:0 3px; }
+.nav-wrap.is-scrolled .brand-logo { width:42px; height:15px; }
+.nav-wrap.is-scrolled .brand-name { font-size:10px; }
+.nav-wrap.is-scrolled .site-nav {
+  width:max-content;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:3px;
+}
+.nav-wrap.is-scrolled .site-nav a {
+  min-height:30px;
+  padding:4px 8px;
+  border-radius:7px;
+  font-size:8px;
+  white-space:nowrap;
+}
+.nav-wrap.is-scrolled .nav-cta {
+  min-height:32px;
+  padding:2px 3px 2px 9px;
+  gap:6px;
+  border-radius:999px;
+  font-size:8px;
+  white-space:nowrap;
+}
+.nav-wrap.is-scrolled .nav-cta-icon { width:24px; height:24px; }
+@media (min-width:721px) and (max-width:900px) {
+  .nav-wrap.is-scrolled { width:max-content; max-width:calc(100% - 24px); grid-template-columns:auto auto auto; }
+  .nav-wrap.is-scrolled .nav-cta { display:inline-flex; }
+}
+@media (max-width:720px) {
+  .nav-wrap.is-scrolled { width:calc(100% - 20px); max-width:none; min-height:52px; grid-template-columns:minmax(0,1fr) auto; }
+  .nav-wrap.is-scrolled .brand-logo { width:42px; height:15px; }
+  .nav-wrap.is-scrolled .site-nav { width:auto; }
+  .nav-wrap.is-scrolled .site-nav a,.nav-wrap.is-scrolled .site-nav.is-open a { min-height:42px; font-size:10px; }
+}
