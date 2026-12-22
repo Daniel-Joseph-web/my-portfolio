@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, BrainCircuit, Code2, Cpu, Globe2 } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, BrainCircuit, Code2, Cpu, Globe2, UserRound } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { RevealObserver } from "@/components/site/RevealObserver";
@@ -74,12 +74,12 @@ export default async function Home() {
             <span className="hero-pill hero-pill--right"><Cpu size={15} /> Web Development</span>
           </div>
           <div className="hero-copy">
-            <div className="hero-intro"><span className="intro-greeting">Hey, I&apos;m <strong>Joseph</strong>.</span><h1 id="hero-title"><span>Product, UI/UX &amp;</span><span>Brand Design</span></h1><p>Turning ideas into powerful digital experiences.</p><a href="#work" className="hero-scroll-link"><span>Get to know my work</span><span className="scroll-icon"><ArrowDown size={14} /></span></a></div>
-          </div>
-          <div className="hero-aside" aria-label="Five plus years crafting digital products">
-            <div className="hero-aside-profile"><span><strong>Years Crafting</strong><small>Digital Products</small></span></div>
-            <span className="hero-aside-divider" aria-hidden="true" />
-            <div className="hero-aside-experience"><strong>5+</strong><small>Years Experience</small></div>
+            <div className="hero-intro"><span className="intro-greeting">Hey, I&apos;m <strong>Joseph</strong>.</span><h1 id="hero-title">{content.hero_title.split("\n").map((line, i) => <span key={`${line}-${i}`}>{line}</span>)}</h1><p>{content.hero_description}</p><a href="#work" className="hero-scroll-link"><span>Get to know my work</span><span className="scroll-icon"><ArrowDown size={14} /></span></a></div>
+            <div className="hero-aside" aria-label="Joseph, digital creator and engineer, with over five years of experience">
+              <div className="hero-aside-profile"><UserRound className="hero-aside-avatar" size={25} strokeWidth={2} /><span><strong>Joseph</strong><small>Digital Creator | Engineer</small></span></div>
+              <span className="hero-aside-divider" aria-hidden="true" />
+              <div className="hero-aside-experience"><strong>5+</strong><small>Years Experience</small></div>
+            </div>
           </div>
         </section>
         <div className="below-hero-ribbon" aria-label="Areas of focus">

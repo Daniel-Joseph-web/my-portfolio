@@ -929,7 +929,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 
 /* Plain black hero backdrop; keep the warmth confined to the portrait lighting. */
 .portfolio-page,.top-frame,.hero-card { background-color:#030303; }
-.top-frame { width:100%; max-width:none; margin:0; padding-top:calc(64px + 2cm); }
+.top-frame { width:100%; max-width:none; margin:0; padding-top:64px; }
 .hero-card {
   width:100%;
   height:clamp(650px,min(57vw,calc(100svh - 64px)),790px);
@@ -968,10 +968,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 .hero-intro h1 { font-size:clamp(30px,4.2vw,56px); line-height:.94; margin-bottom:8px; }
 .hero-intro>p { font-size:12px; line-height:1.5; }
 .hero-aside {
-  position:absolute;
-  z-index:6;
-  top:9%;
-  right:4%;
   width:min(420px,36%);
   min-height:112px;
   padding:14px 16px;
@@ -979,10 +975,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  border:1px solid rgba(255,255,255,.1);
+  border:1px solid rgba(255,128,38,.42);
   border-radius:14px;
-  background:#111214;
-  box-shadow:-7px -7px 18px rgba(255,255,255,.035),8px 8px 22px rgba(0,0,0,.8),inset 1px 1px 3px rgba(255,255,255,.08),inset -2px -2px 5px rgba(0,0,0,.75),0 0 18px rgba(255,103,0,.08);
+  background:rgba(12,12,13,.84);
+  box-shadow:0 0 24px rgba(255,103,0,.1);
 }
 .hero-aside-profile { flex:1 1 auto; min-width:0; align-items:center; gap:10px; }
 .hero-aside-avatar { width:25px; height:25px; color:#ff7900; }
@@ -1025,7 +1021,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   pointer-events:none;
 }
 @media (max-width:720px) {
-  .top-frame { padding-top:calc(56px + 1cm); }
   .hero-ghost-word { font-size:clamp(50px,13vw,90px); }
   .hero-person { translate:-50% 1cm; }
   .hero-card { height:760px; min-height:720px; }
@@ -1036,13 +1031,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .hero-pill svg { width:12px; height:12px; }
   .hero-pill--left { left:2%; top:37%; }
   .hero-pill--right { right:2%; top:25%; }
-  .hero-copy { bottom:106px; left:16px; right:16px; flex-direction:column; align-items:stretch; gap:11px; }
-  .hero-aside { top:auto; right:16px; bottom:14px; left:16px; width:auto; min-height:62px; padding:9px 12px; gap:10px; }
+  .hero-copy { bottom:14px; left:16px; right:16px; flex-direction:column; align-items:stretch; gap:11px; }
   .hero-intro { width:100%; }
   .intro-greeting { margin-bottom:6px; font-size:12px; }
   .hero-intro h1 { font-size:clamp(27px,7.4vw,36px); line-height:.96; margin-bottom:6px; }
   .hero-intro>p { font-size:11px; line-height:1.45; }
-  .hero-aside { width:auto; min-height:62px; padding:9px 12px; gap:10px; }
+  .hero-aside { width:100%; min-height:62px; padding:9px 12px; gap:10px; }
   .hero-aside-profile { gap:9px; }
   .hero-aside-avatar { width:21px; height:21px; }
   .hero-aside-profile strong { font-size:12px; }
