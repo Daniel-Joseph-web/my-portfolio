@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 const links = [
@@ -25,7 +25,6 @@ export function Navbar({ brand }: { brand: string }) {
         {links.map((link) => (
           <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>
         ))}
-        <a className="mobile-nav-contact" href="#contact" onClick={() => setOpen(false)}>Get in touch <ArrowUpRight size={15} /></a>
       </nav>
       <a className="nav-cta" href="#contact"><span>Get In Touch</span><span className="nav-cta-icon"><ArrowRight size={17} strokeWidth={2.2} /></span></a>
       <button className="nav-menu" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
