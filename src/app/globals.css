@@ -559,3 +559,161 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
 @media (prefers-reduced-motion:reduce) {
   .nav-wrap.is-scrolled .nav-menu,.nav-wrap.is-scrolled .site-nav a { transition:none; }
 }
+
+/* Compact top navigation, matched to the supplied black-and-orange reference. */
+.nav-wrap {
+  position:sticky;
+  z-index:60;
+  top:0;
+  left:auto;
+  width:100vw;
+  height:54px;
+  min-height:54px;
+  margin-left:calc(50% - 50vw);
+  padding:0 clamp(12px,2vw,26px);
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  justify-content:initial;
+  gap:clamp(10px,2vw,24px);
+  border:0;
+  border-bottom:1px solid rgba(255,255,255,.16);
+  border-radius:0;
+  background:linear-gradient(90deg,rgba(7,8,9,.96),rgba(7,8,9,.84));
+  box-shadow:0 7px 24px rgba(0,0,0,.2);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.nav-wrap:not(.is-scrolled) .site-nav { display:flex !important; }
+.nav-wrap:not(.is-scrolled) .nav-cta { display:inline-flex !important; }
+.nav-wrap:not(.is-scrolled) .nav-menu,.nav-wrap:not(.is-scrolled) .nav-scroll-note { display:none !important; }
+.nav-wrap .brand { gap:7px; padding:0; font-size:11px; letter-spacing:.025em; font-weight:750; }
+.nav-wrap .brand-logo { width:35px; height:25px; object-fit:contain; }
+.nav-wrap .brand-name { color:#f2f0ec; text-transform:uppercase; white-space:nowrap; }
+.nav-wrap .site-nav {
+  position:static;
+  width:auto;
+  min-width:0;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(15px,3vw,32px);
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+.nav-wrap .site-nav a {
+  position:relative;
+  min-height:34px;
+  padding:10px 0 9px;
+  display:inline-flex;
+  align-items:center;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:rgba(245,243,239,.79);
+  font-size:10px;
+  font-weight:520;
+  white-space:nowrap;
+  transition:color .18s ease;
+}
+.nav-wrap .site-nav a:hover,.nav-wrap .site-nav a:first-child { color:#ff7414; }
+.nav-wrap .site-nav a:first-child::after {
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:4px;
+  left:0;
+  height:1px;
+  background:#ff7414;
+}
+.nav-wrap .nav-cta {
+  min-height:32px;
+  margin:0;
+  padding:2px 3px 2px 14px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:999px;
+  background:rgba(10,10,10,.55);
+  color:#f5f2ee;
+  font-size:10px;
+  font-weight:540;
+  white-space:nowrap;
+  box-shadow:none;
+}
+.nav-wrap .nav-cta:hover { background:rgba(255,116,20,.1); }
+.nav-wrap .nav-cta-icon {
+  width:27px;
+  height:27px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#ff7414;
+  color:#151515;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
+}
+.nav-wrap .nav-menu { display:none; }
+.nav-wrap .mobile-nav-contact { display:none !important; }
+.nav-wrap .nav-scroll-note { display:none !important; }
+@media (max-width:720px) {
+  .nav-wrap {
+    height:52px;
+    min-height:52px;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:10px;
+    padding-inline:12px;
+  }
+  .nav-wrap .brand { gap:6px; font-size:10px; }
+  .nav-wrap .brand-logo { width:32px; height:23px; }
+  .nav-wrap:not(.is-scrolled) .nav-cta { display:none !important; }
+  .nav-wrap:not(.is-scrolled) .nav-menu {
+    width:38px;
+    height:38px;
+    display:grid !important;
+    place-items:center;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:50%;
+    background:rgba(255,116,20,.12);
+    color:#ff8a35;
+  }
+  .nav-wrap:not(.is-scrolled) .site-nav {
+    position:absolute;
+    top:calc(100% + 1px);
+    right:10px;
+    left:10px;
+    width:auto;
+    display:none !important;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:0;
+    padding:6px;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:0 0 12px 12px;
+    background:rgba(9,10,11,.97);
+    box-shadow:0 14px 28px rgba(0,0,0,.42);
+  }
+  .nav-wrap:not(.is-scrolled) .site-nav.is-open { display:flex !important; }
+  .nav-wrap .site-nav a,.nav-wrap .site-nav.is-open a {
+    width:100%;
+    min-height:42px;
+    justify-content:flex-start;
+    padding:10px 12px;
+    border:0;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    background:transparent;
+    box-shadow:none;
+    font-size:12px;
+  }
+  .nav-wrap .site-nav a:first-child::after { display:none; }
+  .nav-wrap .site-nav .mobile-nav-contact {
+    display:flex !important;
+    align-items:center;
+    justify-content:space-between;
+    color:#ff8a35;
+  }
+}
