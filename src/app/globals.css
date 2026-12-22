@@ -1010,7 +1010,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .hero-aside { width:min(350px,41%); min-height:96px; padding:12px; }
 }
 .hero-person { translate:-50% 2cm; }
+.hero-ghost-word {
+  z-index:1;
+  left:50%;
+  width:max-content;
+  max-width:none;
+  translate:-50% 0;
+  transform:none;
+  text-align:center;
+  font-size:clamp(92px,13vw,178px);
+}
+.hero-person { z-index:3; }
 @media (max-width:720px) {
+  .hero-ghost-word { font-size:clamp(50px,13vw,90px); }
   .hero-person { translate:-50% 1cm; }
   .hero-card { height:760px; min-height:720px; }
   .hero-ghost-word { top:12%; font-size:clamp(56px,14vw,94px); letter-spacing:-.1em; }
