@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, BrainCircuit, Code2, Cpu, Globe2, UserRound } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, Code2, Cpu } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { defaultContent } from "@/lib/defaults";
 import { getPortfolio } from "@/lib/portfolio";
 import type { PortfolioProject, SiteContent } from "@/types/portfolio";
-
-const focusIcons = [Code2, Cpu, BrainCircuit, Globe2];
 
 export async function generateMetadata(): Promise<Metadata> {
   const portfolio = await getPortfolio();
@@ -75,20 +73,13 @@ export default async function Home() {
           </div>
           <div className="hero-copy">
             <div className="hero-intro"><span className="intro-greeting">Hey, I&apos;m <strong>Joseph</strong>.</span><h1 id="hero-title">{content.hero_title.split("\n").map((line, i) => <span key={`${line}-${i}`}>{line}</span>)}</h1><p>{content.hero_description}</p><a href="#work" className="hero-scroll-link"><span>Get to know my work</span><span className="scroll-icon"><ArrowDown size={14} /></span></a></div>
-            <div className="hero-aside" aria-label="Joseph, digital creator and engineer, with over five years of experience">
-              <div className="hero-aside-profile"><UserRound className="hero-aside-avatar" size={25} strokeWidth={2} /><span><strong>Joseph</strong><small>Digital Creator | Engineer</small></span></div>
-              <span className="hero-aside-divider" aria-hidden="true" />
-              <div className="hero-aside-experience"><strong>5+</strong><small>Years Experience</small></div>
+            <div className="hero-aside" aria-label="Over five years engineering products">
+              <span className="hero-aside-kicker">EXPERIENCE</span>
+              <span className="hero-aside-experience"><strong>5+</strong><small>YEARS</small></span>
+              <p className="hero-aside-caption">Engineering Products</p>
             </div>
           </div>
         </section>
-        <div className="below-hero-ribbon" aria-label="Areas of focus">
-          {content.focus_areas.slice(0, 4).map((focus, index) => {
-            const FocusIcon = focusIcons[index % focusIcons.length];
-            return <span className="ribbon-focus" key={`${focus}-${index}`}><FocusIcon size={19} strokeWidth={1.8} /><span>{focus}</span></span>;
-          })}
-          <span className="ribbon-wiggle" aria-hidden="true">✳</span>
-        </div>
       </div>
 
       <section className="about-section section-wrap" id="about" aria-labelledby="about-title">

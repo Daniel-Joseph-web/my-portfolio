@@ -5,7 +5,7 @@ export const defaultContent: SiteContent = {
   full_name: "Daniel Joseph",
   role: "Engineer",
   hero_eyebrow: "Engineer · Product builder",
-  hero_title: "Digital ideas.\nEngineered to matter.",
+  hero_title: "Software Developer,\nEmbedded Systems Developer\n& AI Expert",
   hero_description: "I turn thoughtful ideas into digital experiences people can actually use.",
   availability: "Based in Nigeria · Working everywhere",
   portrait_url: "/images/portrait-cutout.png",
