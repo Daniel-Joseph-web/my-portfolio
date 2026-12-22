@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { requirePortfolioAdmin } from "@/lib/auth";
-import { projectInput } from "@/lib/validation";
+import { entryInput, projectInput } from "@/lib/validation";
 
 function field(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -141,9 +141,18 @@ export async function saveSiteSettings(formData: FormData) {
     redirect("/admin/settings?message=Portrait%20URL%20must%20start%20with%20%2F%20or%20https%3A%2F%2F");
   }
 
+  const { data: previousSettings } = await supabase.from("portfolio_settings").select("content").eq("id", 1).maybeSingle();
+  const previousContent = previousSettings?.content ?? {};
+  const settingsContent = {
+    ...content,
+    skills: previousContent.skills ?? content.skills,
+    experience: previousContent.experience ?? content.experience,
+    lab_activities: previousContent.lab_activities ?? content.lab_activities,
+    articles: previousContent.articles ?? content.articles,
+  };
   const { error } = await supabase
     .from("portfolio_settings")
-    .upsert({ id: 1, content }, { onConflict: "id" })
+    .upsert({ id: 1, content: settingsContent }, { onConflict: "id" })
     .select("id")
     .single();
   if (error) redirect(`/admin/settings?message=${encodeURIComponent(error.message)}`);
@@ -177,6 +186,9 @@ export async function saveProject(formData: FormData) {
     subtitle: field(formData, "subtitle"),
     category: field(formData, "category"),
     description: field(formData, "description"),
+    problem_statement: field(formData, "problem_statement"),
+    solution: field(formData, "solution"),
+    media_urls: field(formData, "media_urls"),
     year: field(formData, "year"),
     tags: field(formData, "tags"),
     key_features: field(formData, "key_features"),
@@ -191,8 +203,10 @@ export async function saveProject(formData: FormData) {
   });
   if (!parsed.success) redirect(`/admin/projects?message=${encodeURIComponent(parsed.error.issues[0]?.message ?? "Please check the project details")}`);
 
-  const { id, tags, key_features, ...input } = parsed.data;
-  const project = { ...input, tags: splitLines(tags.replaceAll(",", "\n")), key_features: splitLines(key_features) };
+  const { id, tags, key_features, media_urls, ...input } = parsed.data;
+  const gallery = splitLines(media_urls);
+  if (gallery.some((url) => !/^https:\/\//i.test(url))) redirect("/admin/projects?message=Project%20images%20must%20use%20secure%20https%20URLs");
+  const project = { ...input, tags: splitLines(tags.replaceAll(",", "\n")), key_features: splitLines(key_features), media_urls: gallery };
   const query = id
     ? supabase.from("projects").update(project).eq("id", id)
     : supabase.from("projects").insert(project);
@@ -214,4 +228,114 @@ export async function deleteProject(formData: FormData) {
   fullPath("/");
   fullPath("/admin/projects");
   redirect("/admin/projects?saved=1");
+}
+
+export async function saveEntry(formData: FormData) {
+  const { supabase } = await requirePortfolioAdmin();
+  const parsed = entryInput.safeParse({
+    id: field(formData, "id"), kind: field(formData, "kind"), title: field(formData, "title"),
+    slug: field(formData, "slug"), summary: field(formData, "summary"), body: field(formData, "body"),
+    media_urls: field(formData, "media_urls"), sort_order: field(formData, "sort_order") || "0",
+    is_published: formData.get("is_published") === "on",
+  });
+  if (!parsed.success) redirect(`/admin?message=${encodeURIComponent(parsed.error.issues[0]?.message ?? "Check the entry details")}`);
+
+  const { id, kind, media_urls, ...base } = parsed.data;
+  const section: Record<typeof kind, string> = { experience: "experience", lab: "lab", skill_group: "skills", article: "articles", achievement: "achievements", document: "documents" };
+  const metaKeys: Record<typeof kind, string[]> = {
+    experience: ["organization", "period", "location", "responsibilities"],
+    lab: ["experiment_type", "test_results", "video_url"],
+    skill_group: ["items_text"],
+    article: ["year", "external_url"],
+    achievement: ["issuer", "date", "credential_url"],
+    document: ["document_type", "external_url"],
+  };
+  const metadata: Record<string, unknown> = {};
+  for (const key of metaKeys[kind]) {
+    const value = field(formData, `meta_${key}`);
+    if (key === "items_text") metadata.items = splitLines(value.replaceAll(",", "\n"));
+    else if (["video_url", "external_url", "credential_url"].includes(key)) {
+      if (value && !/^https:\/\//i.test(value)) redirect(`/admin/${section[kind]}?message=${encodeURIComponent(`${key.replaceAll("_", " ")} must be an https link`)}`);
+      if (value) metadata[key] = value;
+    } else if (value) metadata[key] = value.slice(0, key === "responsibilities" || key === "test_results" ? 4000 : 300);
+  }
+  const media = splitLines(media_urls);
+  if (media.some((url) => !/^https:\/\//i.test(url))) redirect(`/admin/${section[kind]}?message=Uploaded%20files%20must%20use%20secure%20https%20URLs`);
+  let slug: string | null = null;
+  if (kind === "article") {
+    const normalized = (base.slug || base.title).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 150);
+    slug = normalized || `article-${crypto.randomUUID().slice(0, 8)}`;
+  }
+  const entry = { ...base, kind, slug, metadata, media_urls: media };
+  const query = id ? supabase.from("portfolio_entries").update(entry).eq("id", id) : supabase.from("portfolio_entries").insert(entry);
+  const { error } = await query.select("id").single();
+  if (error) redirect(`/admin/${section[kind]}?message=${encodeURIComponent(error.message)}`);
+  for (const path of ["/", "/admin", `/admin/${section[kind]}`, ...(kind === "article" && slug ? [`/articles/${slug}`] : [])]) fullPath(path);
+  redirect(`/admin/${section[kind]}?saved=1`);
+}
+
+export async function deleteEntry(formData: FormData) {
+  const { supabase } = await requirePortfolioAdmin();
+  const id = field(formData, "id");
+  const kind = field(formData, "kind") as "experience" | "lab" | "skill_group" | "article" | "achievement" | "document";
+  const route = { experience: "experience", lab: "lab", skill_group: "skills", article: "articles", achievement: "achievements", document: "documents" }[kind];
+  if (!route || !/^[0-9a-f-]{36}$/i.test(id)) redirect("/admin?message=Invalid%20entry");
+  const { error } = await supabase.from("portfolio_entries").delete().eq("id", id).eq("kind", kind).select("id").single();
+  if (error) redirect(`/admin/${route}?message=${encodeURIComponent(error.message)}`);
+  fullPath("/");
+  fullPath(`/admin/${route}`);
+  redirect(`/admin/${route}?saved=1`);
+}
+
+export async function updateMessage(formData: FormData) {
+  const { supabase } = await requirePortfolioAdmin();
+  const id = field(formData, "id");
+  const operation = field(formData, "operation");
+  if (!/^[0-9a-f-]{36}$/i.test(id) || !["read", "unread", "archive", "unarchive"].includes(operation)) redirect("/admin/messages?message=Invalid%20message%20action");
+  const update = operation === "read" ? { is_read: true } : operation === "unread" ? { is_read: false } : operation === "archive" ? { is_archived: true } : { is_archived: false };
+  const { error } = await supabase.from("contact_messages").update(update).eq("id", id);
+  if (error) redirect(`/admin/messages?message=${encodeURIComponent(error.message)}`);
+  fullPath("/admin/messages");
+  fullPath("/admin");
+  redirect("/admin/messages?saved=1");
+}
+
+export async function deleteMessage(formData: FormData) {
+  const { supabase } = await requirePortfolioAdmin();
+  const id = field(formData, "id");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) redirect("/admin/messages?message=Invalid%20message");
+  const { error } = await supabase.from("contact_messages").delete().eq("id", id).select("id").single();
+  if (error) redirect(`/admin/messages?message=${encodeURIComponent(error.message)}`);
+  fullPath("/admin/messages");
+  fullPath("/admin");
+  redirect("/admin/messages?saved=1");
+}
+
+export async function saveProfile(formData: FormData) {
+  const { supabase } = await requirePortfolioAdmin();
+  const fullName = field(formData, "full_name");
+  const role = field(formData, "role");
+  const about = field(formData, "about_body");
+  const location = field(formData, "location");
+  const email = field(formData, "email").toLowerCase();
+  const availability = field(formData, "availability");
+  const heroTitle = field(formData, "hero_title");
+  const portrait = field(formData, "portrait_url");
+  const resume = field(formData, "resume_url");
+  if (!fullName || fullName.length > 100 || !role || role.length > 140 || !about || about.length > 5000) redirect("/admin/profile?message=Please%20complete%20the%20required%20profile%20fields");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect("/admin/profile?message=Enter%20a%20valid%20email%20address");
+  if ([portrait, resume].some((url) => url && !(/^(https:\/\/|\/)/i.test(url)) || url.length > 2048)) redirect("/admin/profile?message=Use%20a%20secure%20https%20URL%20or%20site-relative%20path");
+  const labels = [["GitHub", "github"], ["LinkedIn", "linkedin"], ["X", "x"], ["YouTube", "youtube"]] as const;
+  const socialLinks = labels.map(([label, name]) => ({ label, url: field(formData, name) })).filter((item) => item.url);
+  if (socialLinks.some(({ url }) => !/^https:\/\//i.test(url) || url.length > 2048)) redirect("/admin/profile?message=Social%20profile%20links%20must%20start%20with%20https");
+  const { data: existing, error: readError } = await supabase.from("portfolio_settings").select("content").eq("id", 1).maybeSingle();
+  if (readError) redirect(`/admin/profile?message=${encodeURIComponent(readError.message)}`);
+  const content = {
+    ...(existing?.content ?? {}), brand: fullName, full_name: fullName, role, about_body: about, location, email,
+    availability, hero_title: heroTitle, portrait_url: portrait, resume_url: resume, social_links: socialLinks,
+  };
+  const { error } = await supabase.from("portfolio_settings").upsert({ id: 1, content }, { onConflict: "id" });
+  if (error) redirect(`/admin/profile?message=${encodeURIComponent(error.message)}`);
+  for (const path of ["/", "/admin", "/admin/profile", "/admin/settings"]) fullPath(path);
+  redirect("/admin/profile?saved=1");
 }

@@ -6,6 +6,15 @@ export type SocialLink = {
 export type Service = {
   title: string;
   description: string;
+  media_urls?: string[];
+};
+
+export type Achievement = {
+  title: string;
+  details: string;
+  issuer: string;
+  date: string;
+  media_urls?: string[];
 };
 
 export type SkillGroup = {
@@ -18,6 +27,7 @@ export type ExperienceEntry = {
   role: string;
   organization: string;
   summary: string;
+  location?: string;
 };
 
 export type EducationEntry = {
@@ -77,6 +87,7 @@ export type SiteContent = {
   experience_looking_for: string;
   experience: ExperienceEntry[];
   education: EducationEntry[];
+  achievements: Achievement[];
   lab_heading: string;
   lab_intro: string;
   lab_activities: Service[];
@@ -96,6 +107,22 @@ export type SiteContent = {
   location: string;
 };
 
+export type PortfolioEntryKind = "experience" | "lab" | "skill_group" | "article" | "achievement" | "document";
+
+export type PortfolioEntry = {
+  id: string;
+  kind: PortfolioEntryKind;
+  slug: string | null;
+  title: string;
+  summary: string;
+  body: string;
+  metadata: Record<string, unknown>;
+  media_urls: string[];
+  is_published: boolean;
+  sort_order: number;
+  updated_at?: string;
+};
+
 export type PortfolioProject = {
   id: string;
   slug: string;
@@ -103,6 +130,9 @@ export type PortfolioProject = {
   subtitle: string;
   category: string;
   description: string;
+  problem_statement: string;
+  solution: string;
+  media_urls: string[];
   year: string;
   tags: string[];
   key_features: string[];

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { SiteContent } from "@/types/portfolio";
 import { saveSiteSettings } from "@/app/actions";
 import { MediaUpload } from "@/components/admin/MediaUpload";
@@ -9,11 +10,8 @@ import { SaveButton } from "@/components/admin/SaveButton";
 const lines = (items: string[]) => items.join("\n");
 const cards = (items: { title: string; description: string }[]) => items.map(({ title, description }) => `${title} | ${description}`).join("\n");
 const socials = (items: { label: string; url: string }[]) => items.map(({ label, url }) => `${label} | ${url}`).join("\n");
-const skillGroups = (items: SiteContent["skills"]) => items.map(({ title, items: skills }) => `${title} | ${skills.join(", ")}`).join("\n");
-const experienceEntries = (items: SiteContent["experience"]) => items.map(({ period, role, organization, summary }) => `${period} | ${role} | ${organization} | ${summary}`).join("\n");
 const educationEntries = (items: SiteContent["education"]) => items.map(({ qualification, institution, period, details }) => `${qualification} | ${institution} | ${period} | ${details}`).join("\n");
 const testimonials = (items: SiteContent["testimonials"]) => items.map(({ quote, author, role }) => `${quote} | ${author} | ${role}`).join("\n");
-const articles = (items: SiteContent["articles"]) => items.map(({ title, summary, url, year }) => `${title} | ${summary} | ${url} | ${year}`).join("\n");
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return <label className="cms-field"><span className="cms-field-label">{label}{hint && <span className="cms-field-hint">{hint}</span>}</span>{children}</label>;
@@ -62,7 +60,7 @@ export function SettingsForm({ content }: { content: SiteContent }) {
         <PanelHeading number="04" title="Skills & technologies">Manage the multi-column skill groups shown on the site.</PanelHeading>
         <Field label="Skills headline"><input name="skills_heading" defaultValue={content.skills_heading} maxLength={140} /></Field>
         <Field label="Skills introduction"><textarea name="skills_intro" defaultValue={content.skills_intro} rows={3} maxLength={1000} /></Field>
-        <Field label="Skill groups" hint="One per line: Category | comma-separated skills"><textarea name="skills" defaultValue={skillGroups(content.skills)} rows={8} maxLength={6000} /></Field>
+        <p className="cms-section-link-note">Manage individual skill groups and their technologies in <Link href="/admin/skills">Skills & Technologies <span aria-hidden="true">↗</span></Link>.</p>
         <div className="cms-fields-grid"><Field label="Approach subheading"><input name="skills_approach_heading" defaultValue={content.skills_approach_heading} maxLength={100} /></Field><Field label="Approach text"><textarea name="skills_approach" defaultValue={content.skills_approach} rows={3} maxLength={1200} /></Field></div>
       </section>
 
@@ -70,7 +68,7 @@ export function SettingsForm({ content }: { content: SiteContent }) {
         <PanelHeading number="05" title="Experience & education">Add real roles and qualifications; one record per line.</PanelHeading>
         <Field label="Experience headline"><input name="experience_heading" defaultValue={content.experience_heading} maxLength={140} /></Field>
         <Field label="Experience introduction"><textarea name="experience_intro" defaultValue={content.experience_intro} rows={3} maxLength={1200} /></Field>
-        <Field label="Experience entries" hint="Period | Role | Organization/context | Summary"><textarea name="experience" defaultValue={experienceEntries(content.experience)} rows={6} maxLength={6000} /></Field>
+        <p className="cms-section-link-note">Add and edit roles from <Link href="/admin/experience">Experience management <span aria-hidden="true">↗</span></Link>.</p>
         <Field label="Education & certifications" hint="Qualification | Institution | Period | Details"><textarea name="education" defaultValue={educationEntries(content.education)} rows={4} maxLength={3000} /></Field>
         <div className="cms-fields-grid"><Field label="Looking-for heading"><input name="experience_looking_for_heading" defaultValue={content.experience_looking_for_heading} maxLength={100} /></Field><Field label="Looking-for note"><textarea name="experience_looking_for" defaultValue={content.experience_looking_for} rows={3} maxLength={1200} /></Field></div>
         <Field label="Résumé / CV link" hint="Optional public https link"><input type="url" name="resume_url" defaultValue={content.resume_url} maxLength={2048} placeholder="https://…" /></Field>
@@ -80,7 +78,7 @@ export function SettingsForm({ content }: { content: SiteContent }) {
         <PanelHeading number="06" title="Engineering lab">Your hands-on workspace, experiments and focus areas.</PanelHeading>
         <Field label="Lab headline"><input name="lab_heading" defaultValue={content.lab_heading} maxLength={160} /></Field>
         <Field label="Lab introduction"><textarea name="lab_intro" defaultValue={content.lab_intro} rows={3} maxLength={1200} /></Field>
-        <Field label="Lab activities" hint="One per line: Title | Short description"><textarea name="lab_activities" defaultValue={cards(content.lab_activities)} rows={6} maxLength={4000} /></Field>
+        <p className="cms-section-link-note">Manage experiments, test results and attachments in <Link href="/admin/lab">Engineering Lab <span aria-hidden="true">↗</span></Link>.</p>
         <Field label="Current areas of exploration" hint="One per line"><textarea name="lab_focus" defaultValue={lines(content.lab_focus)} rows={6} maxLength={1500} /></Field>
         <Field label="Lab notes"><textarea name="lab_note" defaultValue={content.lab_note} rows={3} maxLength={1200} /></Field>
         <Field label="Closing line"><input name="lab_emphasis" defaultValue={content.lab_emphasis} maxLength={240} /></Field>
@@ -96,7 +94,7 @@ export function SettingsForm({ content }: { content: SiteContent }) {
       <section className="cms-panel">
         <PanelHeading number="08" title="Testimonials & writing">Only populated entries appear publicly; use approved quotes and real links.</PanelHeading>
         <Field label="Testimonials" hint="Quote | Name | Role/company"><textarea name="testimonials" defaultValue={testimonials(content.testimonials)} rows={4} maxLength={3000} /></Field>
-        <Field label="Articles & lab notes" hint="Title | Summary | Public URL | Year"><textarea name="articles" defaultValue={articles(content.articles)} rows={4} maxLength={3000} /></Field>
+        <p className="cms-section-link-note">Manage technical writing from <Link href="/admin/articles">Articles <span aria-hidden="true">↗</span></Link>.</p>
       </section>
 
       <section className="cms-panel">

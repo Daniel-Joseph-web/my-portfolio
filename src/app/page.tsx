@@ -6,9 +6,12 @@ import { ProjectCard } from "@/components/site/ProjectCard";
 import { ContactForm } from "@/components/site/ContactForm";
 import { SocialIcon } from "@/components/site/SocialIcon";
 import { RevealObserver } from "@/components/site/RevealObserver";
+import { PortfolioAnalytics } from "@/components/site/PortfolioAnalytics";
 import { defaultContent } from "@/lib/defaults";
 import { getPortfolio } from "@/lib/portfolio";
-import type { PortfolioProject, SiteContent } from "@/types/portfolio";
+import type { PortfolioEntry, PortfolioProject, SiteContent } from "@/types/portfolio";
+
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const portfolio = await getPortfolio();
@@ -78,10 +81,10 @@ function ExperienceSection({ content }: { content: SiteContent }) {
     <section className="experience-section section-wrap" id="experience" aria-labelledby="experience-title">
       <div className="experience-heading" data-reveal><span className="section-index">EXPERIENCE & CONTRIBUTIONS</span><h2 id="experience-title">{content.experience_heading}</h2><p>{content.experience_intro}</p></div>
       <div className="experience-list">
-        {content.experience.map((entry, index) => <article className="experience-item" key={`${entry.role}-${entry.period}-${index}`} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}><span className="experience-period">{entry.period}</span><div className="experience-copy"><h3>{entry.role}</h3>{entry.organization && <p className="experience-organization">{entry.organization}</p>}<p>{entry.summary}</p></div><span className="experience-mark" aria-hidden="true"><Asterisk size={22} /></span></article>)}
+        {content.experience.map((entry, index) => <article className="experience-item" key={`${entry.role}-${entry.period}-${index}`} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}><span className="experience-period">{entry.period}</span><div className="experience-copy"><h3>{entry.role}</h3>{(entry.organization || entry.location) && <p className="experience-organization">{[entry.organization,entry.location].filter(Boolean).join(" · ")}</p>}<p>{entry.summary}</p></div><span className="experience-mark" aria-hidden="true"><Asterisk size={22} /></span></article>)}
       </div>
       {content.experience_looking_for && <div className="experience-looking-for" data-reveal><h3>{content.experience_looking_for_heading}</h3><p>{content.experience_looking_for}</p></div>}
-      {content.resume_url.startsWith("https://") && <a className="resume-link" href={content.resume_url} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={15} /></a>}
+      {content.resume_url.startsWith("https://") && <a className="resume-link" data-analytics="cv" href={content.resume_url} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={15} /></a>}
     </section>
   );
 }
@@ -96,18 +99,29 @@ function EducationSection({ entries }: { entries: SiteContent["education"] }) {
   );
 }
 
+function AchievementsSection({ entries }: { entries: SiteContent["achievements"] }) {
+  if (!entries.length) return null;
+  return <section className="education-section section-wrap" id="achievements" aria-labelledby="achievements-title"><div className="details-heading" data-reveal><span className="section-index">VERIFIED RECOGNITION</span><h2 id="achievements-title">Achievements & credentials.</h2></div><div className="education-grid">{entries.map((entry, index) => <article className="education-card" key={`${entry.title}-${index}`} data-reveal><span>{entry.date}</span><h3>{entry.title}</h3>{entry.issuer && <p className="education-institution">{entry.issuer}</p>}{entry.details && <p>{entry.details}</p>}{entry.media_urls?.map((url) => <a key={url} className="text-link" href={url} target="_blank" rel="noreferrer">View credential <ArrowUpRight size={14} /></a>)}</article>)}</div></section>;
+}
+
 function LabSection({ content }: { content: SiteContent }) {
   return (
     <section className="lab-section section-wrap" id="lab" aria-labelledby="lab-title">
       <div className="lab-heading" data-reveal><span className="section-index">ENGINEERING LAB</span><h2 id="lab-title">{content.lab_heading}</h2><p>{content.lab_intro}</p></div>
       <div className="lab-layout">
         <div className="lab-activities">
-          {content.lab_activities.map((activity, index) => <article className="lab-activity" key={activity.title} data-reveal><span className="lab-activity-index">0{index + 1}</span><div><h3>{activity.title}</h3><p>{activity.description}</p></div></article>)}
+          {content.lab_activities.map((activity, index) => <article className="lab-activity" key={activity.title} data-reveal><span className="lab-activity-index">0{index + 1}</span><div><h3>{activity.title}</h3><p>{activity.description}</p>{activity.media_urls?.length ? <div className="lab-media-grid">{activity.media_urls.slice(0, 3).map((url) => /\.(?:png|jpe?g|webp|avif)(?:\?|$)/i.test(url) ? <a key={url} href={url} target="_blank" rel="noreferrer"><Image src={url} alt={`${activity.title} attachment`} width={360} height={220} unoptimized /></a> : <a key={url} className="lab-attachment-link" href={url} target="_blank" rel="noreferrer">Open lab attachment <ArrowUpRight size={13} /></a>)}</div> : null}</div></article>)}
         </div>
         <aside className="lab-focus" data-reveal><span className="section-index">CURRENT AREAS OF EXPLORATION</span><ul>{content.lab_focus.map((item) => <li key={item}>{item}</li>)}</ul><p>{content.lab_note}</p><strong>{content.lab_emphasis}</strong></aside>
       </div>
     </section>
   );
+}
+
+function DocumentsSection({ entries }: { entries: PortfolioEntry[] }) {
+  const documents = entries.filter((entry) => entry.kind === "document");
+  if (!documents.length) return null;
+  return <section className="articles-section section-wrap" id="documents" aria-labelledby="documents-title"><div className="details-heading details-heading--inline" data-reveal><span className="section-index">PUBLIC RESOURCES</span><h2 id="documents-title">CV & documents.</h2></div><div className="articles-list">{documents.map((entry) => { const url = String(entry.metadata.external_url ?? entry.media_urls[0] ?? ""); return url ? <a className="article-row" href={url} target="_blank" rel="noreferrer" key={entry.id} data-analytics={/cv|resume|résumé/i.test(String(entry.metadata.document_type ?? "")) ? "cv" : undefined} data-reveal><span className="article-year">{String(entry.metadata.document_type ?? "FILE")}</span><span className="article-copy"><strong>{entry.title}</strong>{entry.summary && <small>{entry.summary}</small>}</span><ArrowUpRight size={18} /></a> : null; })}</div></section>;
 }
 
 function TestimonialsSection({ entries }: { entries: SiteContent["testimonials"] }) {
@@ -128,21 +142,22 @@ function ArticlesSection({ entries }: { entries: SiteContent["articles"] }) {
       <div className="articles-list">{entries.map((entry, index) => {
         const safeUrl = /^https?:\/\//i.test(entry.url) ? entry.url : "";
         const content = <><span className="article-year">{entry.year || "NOTE"}</span><span className="article-copy"><strong>{entry.title}</strong>{entry.summary && <small>{entry.summary}</small>}</span><ArrowUpRight size={18} /></>;
-        return safeUrl ? <a className="article-row" key={`${entry.title}-${index}`} href={safeUrl} target="_blank" rel="noreferrer" data-reveal>{content}</a> : <div className="article-row" key={`${entry.title}-${index}`} data-reveal>{content}</div>;
+        return safeUrl ? <a className="article-row" key={`${entry.title}-${index}`} href={safeUrl} target="_blank" rel="noreferrer" data-reveal>{content}</a> : entry.url.startsWith("/") ? <a className="article-row" key={`${entry.title}-${index}`} href={entry.url} data-reveal>{content}</a> : <div className="article-row" key={`${entry.title}-${index}`} data-reveal>{content}</div>;
       })}</div>
     </section>
   );
 }
 
 export default async function Home() {
-  const { content, projects, configured, published } = await getPortfolio();
+  const { content, projects, entries, configured, published } = await getPortfolio();
   if (configured && !published) {
     return <main className="coming-soon"><Asterisk size={42} strokeWidth={1} /><p className="eyebrow">A LITTLE WORK IN PROGRESS</p><h1>Good things<br /><em>take shape.</em></h1><p>I’m putting a few thoughtful touches in place. Do say hello in the meantime.</p><a className="button button--white" href={`mailto:${content.email}`}>Write me a note <ArrowUpRight size={15} /></a><small>Daniel Joseph · Engineer</small></main>;
   }
   return (
     <main className="portfolio-page" id="top">
+      <PortfolioAnalytics />
       <div className="top-frame">
-        <Navbar brand="Mechanizo" />
+        <Navbar brand="Mechanizo" visibleSections={{ skills: content.skills.length > 0, experience: content.experience.length > 0 || Boolean(content.resume_url), education: content.education.length > 0, writing: content.articles.length > 0, achievements: content.achievements.length > 0, documents: entries.some((entry) => entry.kind === "document") && entries.some((entry) => entry.is_published) && published, testimonials: content.testimonials.length > 0 }} />
         <section className="hero-card" aria-labelledby="hero-title">
           <span className="hero-card-grain" aria-hidden="true" />
           <div className="hero-stage">
@@ -172,9 +187,11 @@ export default async function Home() {
       <SkillsSection content={content} />
       <ExperienceSection content={content} />
       <EducationSection entries={content.education} />
+      <AchievementsSection entries={content.achievements} />
       <LabSection content={content} />
       <Services content={content} />
       <ArticlesSection entries={content.articles} />
+      <DocumentsSection entries={entries} />
       <TestimonialsSection entries={content.testimonials} />
 
       <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-title">

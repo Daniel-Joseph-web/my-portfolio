@@ -26,9 +26,9 @@ export default function AdminDesignPreview() {
     </section>
 
     <div className="cms-stats-grid">
-      <article className="cms-stat-card"><span className="stat-icon"><Aperture size={18} /></span><p>YOUR PROJECTS</p><strong>03</strong><span>2 published · 1 in progress</span><Link href="/admin/sign-in">View all <ArrowUpRight size={13} /></Link></article>
-      <article className="cms-stat-card"><span className="stat-icon stat-icon--teal"><Layers3 size={18} /></span><p>PORTFOLIO STATUS</p><strong className="stat-status-text">Live</strong><span>Visitors can see your portfolio.</span><span className="publish-indicator is-live"><i />VISIBLE TO EVERYONE</span></article>
-      <article className="cms-stat-card"><span className="stat-icon stat-icon--pink"><Eye size={18} /></span><p>ON THE INTERNET</p><strong className="stat-visitors-text">Looking good.</strong><span>Your story is always editable, even when it’s live.</span><span className="publish-indicator"><i />DEMO PREVIEW</span></article>
+      <article className="cms-stat-card"><span className="stat-icon"><Aperture size={18} /></span><p>YOUR PROJECTS</p><strong>—</strong><span>Project totals load after administrator sign-in.</span><Link href="/admin/sign-in">View all <ArrowUpRight size={13} /></Link></article>
+      <article className="cms-stat-card"><span className="stat-icon stat-icon--teal"><Layers3 size={18} /></span><p>PORTFOLIO STATUS</p><strong className="stat-status-text">Preview</strong><span>Publication status appears in the secure dashboard.</span><span className="publish-indicator"><i />NOT CONNECTED</span></article>
+      <article className="cms-stat-card"><span className="stat-icon stat-icon--pink"><Eye size={18} /></span><p>VISITOR ANALYTICS</p><strong className="stat-visitors-text">Not tracked</strong><span>Real counts are shown after analytics is connected.</span><span className="publish-indicator"><i />NO SAMPLE COUNTS</span></article>
     </div>
 
     <section className="cms-latest">

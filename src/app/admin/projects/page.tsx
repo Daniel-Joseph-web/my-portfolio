@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Projects · Portfolio Studio", robot
 export default async function ProjectsPage({ searchParams }: Props) {
   const [{ supabase, user }, { message, saved }] = await Promise.all([requirePortfolioAdmin(), searchParams]);
   const [{ data: projects }, { data: settings }] = await Promise.all([
-    supabase.from("projects").select("id,slug,title,subtitle,category,description,year,tags,key_features,learning,project_url,repo_url,cover_image_url,accent,is_featured,is_published,sort_order").order("sort_order", { ascending: true }).order("created_at", { ascending: false }),
+    supabase.from("projects").select("id,slug,title,subtitle,category,description,problem_statement,solution,media_urls,year,tags,key_features,learning,project_url,repo_url,cover_image_url,accent,is_featured,is_published,sort_order").order("sort_order", { ascending: true }).order("created_at", { ascending: false }),
     supabase.from("portfolio_settings").select("content").eq("id", 1).maybeSingle(),
   ]);
   const content = settings?.content as { brand?: string; full_name?: string } | null;

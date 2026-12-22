@@ -6,10 +6,11 @@ import { Aperture, ArrowUpRight, Check, ChevronDown, ExternalLink, Image as Imag
 import type { PortfolioProject } from "@/types/portfolio";
 import { deleteProject, saveProject } from "@/app/actions";
 import { MediaUpload } from "@/components/admin/MediaUpload";
+import { ProjectGalleryUpload } from "@/components/admin/ProjectGalleryUpload";
 import { SaveButton } from "@/components/admin/SaveButton";
 
 const blankProject: PortfolioProject = {
-  id: "", slug: "", title: "", subtitle: "", category: "Software engineering", description: "", year: "2026", tags: [], key_features: [], learning: "", project_url: null, repo_url: null, cover_image_url: null, accent: "#6957e8", is_featured: false, is_published: false, sort_order: 0,
+  id: "", slug: "", title: "", subtitle: "", category: "Software engineering", description: "", problem_statement: "", solution: "", media_urls: [], year: "2026", tags: [], key_features: [], learning: "", project_url: null, repo_url: null, cover_image_url: null, accent: "#6957e8", is_featured: false, is_published: false, sort_order: 0,
 };
 
 function Field({ label, hint, children, className = "" }: { label: string; hint?: string; children: React.ReactNode; className?: string }) {
@@ -18,17 +19,21 @@ function Field({ label, hint, children, className = "" }: { label: string; hint?
 
 function ProjectEditor({ project, onCancel }: { project: PortfolioProject; onCancel: () => void }) {
   const [cover, setCover] = useState(project.cover_image_url ?? "");
+  const [gallery, setGallery] = useState(project.media_urls ?? []);
   const editing = Boolean(project.id);
   return (
     <form action={saveProject} className="project-editor">
       <input type="hidden" name="id" value={project.id ?? ""} />
+      <input type="hidden" name="media_urls" value={gallery.join("\n")} />
       <div className="editor-heading"><div><p className="eyebrow">{editing ? "EDIT PROJECT" : "A NEW ADDITION"}</p><h2>{editing ? project.title : "Tell us about the work"}</h2></div><button className="icon-button" type="button" aria-label="Close project editor" onClick={onCancel}><ChevronDown size={19} /></button></div>
       <div className="editor-fields">
         <Field label="Project name"><input name="title" defaultValue={project.title} maxLength={120} placeholder="e.g. Estate Vision" required /></Field>
         <Field label="URL name"><input name="slug" defaultValue={project.slug} maxLength={120} placeholder="estate-vision" required /></Field>
         <Field label="Short description"><input name="subtitle" defaultValue={project.subtitle} maxLength={180} placeholder="One clear line about this work" /></Field>
         <Field label="Category"><input name="category" defaultValue={project.category} maxLength={120} placeholder="e.g. Product · Engineering" /></Field>
-        <Field label="Your project story" ><textarea name="description" defaultValue={project.description} rows={4} maxLength={1800} placeholder="What does it do? What part did you build?" /></Field>
+        <Field label="Your project story"><textarea name="description" defaultValue={project.description} rows={4} maxLength={1800} placeholder="What does it do? What part did you build?" /></Field>
+        <Field label="Problem statement"><textarea name="problem_statement" defaultValue={project.problem_statement ?? ""} rows={3} maxLength={2400} placeholder="What engineering problem was this project designed to address?" /></Field>
+        <Field label="Solution"><textarea name="solution" defaultValue={project.solution ?? ""} rows={4} maxLength={2400} placeholder="How does the system address the problem?" /></Field>
         <div className="cms-fields-grid"><Field label="Year"><input name="year" defaultValue={project.year} maxLength={20} placeholder="2026" /></Field><Field label="Display order"><input name="sort_order" type="number" defaultValue={project.sort_order} min={-1000} max={1000} /></Field></div>
         <Field label="Tools & technologies" ><input name="tags" defaultValue={project.tags.join(", ")} maxLength={300} placeholder="TypeScript, Next.js, Supabase" /></Field>
         <Field label="Key features" hint="One per line"><textarea name="key_features" defaultValue={project.key_features.join("\n")} rows={5} maxLength={1600} placeholder="What does this project do?" /></Field>
@@ -37,6 +42,7 @@ function ProjectEditor({ project, onCancel }: { project: PortfolioProject; onCan
         <Field label="Source code link"><input type="url" name="repo_url" defaultValue={project.repo_url ?? ""} placeholder="https://github.com/…" /></Field>
         <Field label="Cover image URL"><input name="cover_image_url" value={cover} onChange={(event) => setCover(event.target.value)} placeholder="Upload an image or paste its URL" /></Field>
         <MediaUpload onUploaded={setCover} />
+        <div className="cms-field"><span className="cms-field-label">Project gallery <span className="cms-field-hint">Upload multiple images for details.</span></span><ProjectGalleryUpload urls={gallery} onChange={setGallery} /></div>
         <Field label="Accent colour"><span className="colour-input"><input type="color" name="accent" defaultValue={project.accent || "#6957e8"} /><span>Used in the project artwork</span></span></Field>
         <div className="editor-options">
           <label><input type="checkbox" name="is_featured" defaultChecked={project.is_featured} /> <span>Featured</span></label>
