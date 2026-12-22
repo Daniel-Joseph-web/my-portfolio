@@ -141,7 +141,7 @@ export default async function Home() {
   return (
     <main className="portfolio-page" id="top">
       <div className="top-frame">
-        <Navbar brand={content.brand} />
+        <Navbar brand="Mechanizo" />
         <section className="hero-card" aria-labelledby="hero-title">
           <span className="hero-card-grain" aria-hidden="true" />
           <div className="hero-stage">
