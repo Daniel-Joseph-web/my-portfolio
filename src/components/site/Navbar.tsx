@@ -8,10 +8,15 @@ import { useEffect, useState } from "react";
 const links = [
   { href: "#top", label: "Home" },
   { href: "#about", label: "About" },
+  { href: "#work", label: "Featured Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
-  { href: "#work", label: "Works" },
+  { href: "#education", label: "Education" },
+  { href: "#lab", label: "Engineering Lab" },
   { href: "#services", label: "Services" },
+  { href: "#writing", label: "Writing" },
+  { href: "#testimonials", label: "Testimonials" },
+  { href: "#contact", label: "Get In Touch", cta: true },
 ];
 
 export function Navbar({ brand }: { brand: string }) {
@@ -51,25 +56,13 @@ export function Navbar({ brand }: { brand: string }) {
         {links.map((link) => (
           <a
             key={link.href}
-            className={activeHref === link.href ? "is-active" : undefined}
+            className={`${link.cta ? "nav-cta" : ""}${activeHref === link.href ? " is-active" : ""}`.trim()}
             href={link.href}
             aria-current={activeHref === link.href ? "location" : undefined}
             onClick={() => { setActiveHref(link.href); setOpen(false); }}
-          >{link.label}</a>
+          >{link.cta ? <><span>{link.label}</span><span className="nav-cta-icon"><ArrowRight size={17} strokeWidth={2.2} /></span></> : link.label}</a>
         ))}
-        <a
-          className={`mobile-nav-contact${activeHref === "#contact" ? " is-active" : ""}`}
-          href="#contact"
-          aria-current={activeHref === "#contact" ? "location" : undefined}
-          onClick={() => { setActiveHref("#contact"); setOpen(false); }}
-        >Get In Touch <ArrowRight size={15} /></a>
       </nav>
-      <a
-        className="nav-cta"
-        href="#contact"
-        aria-current={activeHref === "#contact" ? "location" : undefined}
-        onClick={() => setActiveHref("#contact")}
-      ><span>Get In Touch</span><span className="nav-cta-icon"><ArrowRight size={17} strokeWidth={2.2} /></span></a>
       <button className="nav-menu" type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
         {open ? <X size={20} /> : <Menu size={20} />}
       </button>

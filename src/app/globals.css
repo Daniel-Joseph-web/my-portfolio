@@ -827,7 +827,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible 
   .nav-wrap .site-nav a { font-size:13px; }
   .nav-wrap .nav-cta { flex-basis:108px; width:108px; }
 }
-@media (max-width:720px) {
+@media (max-width:1150px) {
   .top-frame { padding-top:56px; }
   .nav-wrap {
     height:56px;
@@ -1278,3 +1278,28 @@ a.article-row:hover > svg { transform:translate(2px,-2px); }
 .contact-social .social-brand-icon { color:#ff8a35; }
 .contact-social:hover { transform:translateY(-2px); border-color:rgba(255,138,53,.65); color:#fff; background:rgba(255,116,20,.08); }
 .footer-socials .social-brand-icon { width:16px; height:16px; flex-basis:16px; }
+
+/* One navigation target per portfolio section; keep Contact as the final nav item. */
+.nav-wrap .site-nav a.nav-cta {
+  flex:0 0 116px;
+  width:116px;
+  min-height:32px;
+  margin-left:clamp(4px,1vw,14px);
+  padding:2px 3px 2px 11px;
+  justify-content:space-between;
+  gap:6px;
+  border:1px solid #555;
+  border-radius:30px;
+  background:#050505;
+  color:#f5f5f5;
+  font-size:12px;
+  font-weight:520;
+}
+.nav-wrap .site-nav a.nav-cta::after { display:none; }
+.nav-wrap .site-nav a.nav-cta:hover { border-color:#888; background:#0a0a0a; color:#fff; }
+.nav-wrap .site-nav a.nav-cta.is-active { border-color:#ff7900; color:#ff7900; }
+.nav-wrap .site-nav a.nav-cta .nav-cta-icon { flex:0 0 26px; width:26px; height:26px; }
+@media (max-width:1150px) {
+  .nav-wrap .site-nav a.nav-cta { width:100%; min-height:44px; margin:0; padding:10px 12px; border:1px solid #414344; border-radius:8px; background:linear-gradient(180deg,#2a2b2c 0%,#1d1e1f 52%,#151617 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(0,0,0,.7),0 2px 0 #080808; color:#c8c8c8; font-size:14px; }
+  .nav-wrap .site-nav a.nav-cta.is-active { border-color:#ff7900; background:linear-gradient(180deg,rgba(255,121,0,.16),rgba(255,121,0,.05)),linear-gradient(180deg,#28292a,#171819); color:#ff7900; }
+}
