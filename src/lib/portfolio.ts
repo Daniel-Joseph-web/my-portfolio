@@ -34,7 +34,7 @@ export async function getPortfolio(): Promise<{
     supabase
       .from("projects")
       .select(
-        "id,slug,title,subtitle,category,description,year,tags,project_url,repo_url,cover_image_url,accent,is_featured,is_published,sort_order",
+        "id,slug,title,subtitle,category,description,year,tags,key_features,learning,project_url,repo_url,cover_image_url,accent,is_featured,is_published,sort_order",
       )
       .eq("is_published", true)
       .order("sort_order", { ascending: true })

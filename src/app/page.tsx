@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk, Code2, Cpu } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { ProjectCard } from "@/components/site/ProjectCard";
+import { ContactForm } from "@/components/site/ContactForm";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { defaultContent } from "@/lib/defaults";
 import { getPortfolio } from "@/lib/portfolio";
@@ -23,19 +24,24 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function ProjectSection({ projects }: { projects: PortfolioProject[] }) {
+function ProjectSection({ projects, content }: { projects: PortfolioProject[]; content: SiteContent }) {
   const featured = projects.filter((project) => project.is_featured);
-  const cards = (featured.length ? featured : projects).slice(0, 3);
+  const cards = (featured.length ? featured : projects).slice(0, 4);
+  const github = content.social_links.find((social) => social.label.toLowerCase() === "github")?.url;
   return (
     <section className="work-section section-wrap" id="work" aria-labelledby="work-title">
       <div className="section-heading" data-reveal>
-        <div><span className="section-index">01 <span>—</span> A FEW GOOD THINGS</span><h2 id="work-title">Made with <em>meaning.</em></h2></div>
-        <p>Interesting problems, good people, and the satisfaction of making something that actually helps.</p>
+        <div><span className="section-index">01 <span>—</span> FEATURED PROJECTS</span><h2 id="work-title">{content.projects_heading}</h2></div>
+        <p>{content.projects_intro}</p>
       </div>
       <div className="projects-grid">
         {cards.map((project, index) => <div key={project.id} data-reveal style={{ "--reveal-delay": `${index * 110}ms` } as React.CSSProperties}><ProjectCard project={project} index={index} /></div>)}
       </div>
-      {!cards.length && <p className="work-note">A few new stories are taking shape. Come back soon.</p>}
+      {!cards.length && <p className="work-note">New engineering projects are taking shape.</p>}
+      <div className="projects-philosophy" data-reveal>
+        <div><span className="section-index">PROJECT PHILOSOPHY</span><h3>{content.project_philosophy_heading}</h3><p>{content.project_philosophy}</p></div>
+        {github && <a href={github} target="_blank" rel="noreferrer">{content.project_philosophy_link}<ArrowUpRight size={16} /></a>}
+      </div>
     </section>
   );
 }
@@ -43,7 +49,7 @@ function ProjectSection({ projects }: { projects: PortfolioProject[] }) {
 function Services({ content }: { content: SiteContent }) {
   return (
     <section className="services-section section-wrap" id="services" aria-labelledby="services-title">
-      <div className="services-intro" data-reveal><span className="section-index">02 <span>—</span> THE THINGS IN BETWEEN</span><h2 id="services-title">Good work comes from <em>good questions.</em></h2><p>I love the part where a big, tangled idea starts to become something real, clear, and genuinely useful.</p><a href="#contact" className="text-link">Have a challenge? <ArrowUpRight size={16} /></a></div>
+      <div className="services-intro" data-reveal><span className="section-index">AREAS OF COLLABORATION</span><h2 id="services-title">{content.services_heading}</h2><p>{content.services_intro}</p><a href="#contact" className="text-link">Have a challenge? <ArrowUpRight size={16} /></a></div>
       <div className="services-list">
         {content.services.map((service, index) => <article className="service-item" key={`${service.title}-${index}`} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}><span className="service-number">0{index + 1}</span><div><h3>{service.title}</h3><p>{service.description}</p></div><ArrowDownRight size={20} className="service-arrow" /></article>)}
       </div>
@@ -52,27 +58,29 @@ function Services({ content }: { content: SiteContent }) {
   );
 }
 
-function SkillsSection({ groups }: { groups: SiteContent["skills"] }) {
-  if (!groups.length) return null;
+function SkillsSection({ content }: { content: SiteContent }) {
+  if (!content.skills.length) return null;
   return (
     <section className="skills-section section-wrap" id="skills" aria-labelledby="skills-title">
-      <div className="details-heading" data-reveal><span className="section-index">THE TOOLKIT</span><h2 id="skills-title">Different tools.<br /><em>One thoughtful approach.</em></h2><p>Areas I work across, grounded in real projects and practical problem-solving.</p></div>
+      <div className="details-heading" data-reveal><span className="section-index">SKILLS & TECHNOLOGIES</span><h2 id="skills-title">{content.skills_heading}</h2><p>{content.skills_intro}</p></div>
       <div className="skills-grid">
-        {groups.map((group, index) => <article className="skill-card" key={group.title} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}><span className="skill-card-index">0{index + 1}</span><h3>{group.title}</h3><ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}
+        {content.skills.map((group, index) => <article className="skill-card" key={group.title} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}><span className="skill-card-index">0{index + 1}</span><h3>{group.title}</h3><ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}
       </div>
+      <div className="skills-approach" data-reveal><h3>{content.skills_approach_heading}</h3><p>{content.skills_approach}</p></div>
     </section>
   );
 }
 
-function ExperienceSection({ entries, resumeUrl }: { entries: SiteContent["experience"]; resumeUrl: string }) {
-  if (!entries.length && !resumeUrl) return null;
+function ExperienceSection({ content }: { content: SiteContent }) {
+  if (!content.experience.length && !content.resume_url) return null;
   return (
     <section className="experience-section section-wrap" id="experience" aria-labelledby="experience-title">
-      <div className="details-heading details-heading--inline" data-reveal><span className="section-index">EXPERIENCE & PRACTICE</span><h2 id="experience-title">Built through <em>doing.</em></h2></div>
+      <div className="experience-heading" data-reveal><span className="section-index">EXPERIENCE & CONTRIBUTIONS</span><h2 id="experience-title">{content.experience_heading}</h2><p>{content.experience_intro}</p></div>
       <div className="experience-list">
-        {entries.map((entry, index) => <article className="experience-item" key={`${entry.role}-${entry.period}-${index}`} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}><span className="experience-period">{entry.period}</span><div className="experience-copy"><h3>{entry.role}</h3>{entry.organization && <p className="experience-organization">{entry.organization}</p>}<p>{entry.summary}</p></div><span className="experience-mark" aria-hidden="true"><Asterisk size={22} /></span></article>)}
+        {content.experience.map((entry, index) => <article className="experience-item" key={`${entry.role}-${entry.period}-${index}`} data-reveal style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}><span className="experience-period">{entry.period}</span><div className="experience-copy"><h3>{entry.role}</h3>{entry.organization && <p className="experience-organization">{entry.organization}</p>}<p>{entry.summary}</p></div><span className="experience-mark" aria-hidden="true"><Asterisk size={22} /></span></article>)}
       </div>
-      {resumeUrl.startsWith("https://") && <a className="resume-link" href={resumeUrl} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={15} /></a>}
+      {content.experience_looking_for && <div className="experience-looking-for" data-reveal><h3>{content.experience_looking_for_heading}</h3><p>{content.experience_looking_for}</p></div>}
+      {content.resume_url.startsWith("https://") && <a className="resume-link" href={content.resume_url} target="_blank" rel="noreferrer">View résumé <ArrowUpRight size={15} /></a>}
     </section>
   );
 }
@@ -83,6 +91,20 @@ function EducationSection({ entries }: { entries: SiteContent["education"] }) {
     <section className="education-section section-wrap" id="education" aria-labelledby="education-title">
       <div className="details-heading" data-reveal><span className="section-index">EDUCATION & CERTIFICATIONS</span><h2 id="education-title">The learning <em>behind the work.</em></h2></div>
       <div className="education-grid">{entries.map((entry, index) => <article className="education-card" key={`${entry.qualification}-${entry.institution}-${index}`} data-reveal><span>{entry.period}</span><h3>{entry.qualification}</h3><p className="education-institution">{entry.institution}</p>{entry.details && <p>{entry.details}</p>}</article>)}</div>
+    </section>
+  );
+}
+
+function LabSection({ content }: { content: SiteContent }) {
+  return (
+    <section className="lab-section section-wrap" id="lab" aria-labelledby="lab-title">
+      <div className="lab-heading" data-reveal><span className="section-index">ENGINEERING LAB</span><h2 id="lab-title">{content.lab_heading}</h2><p>{content.lab_intro}</p></div>
+      <div className="lab-layout">
+        <div className="lab-activities">
+          {content.lab_activities.map((activity, index) => <article className="lab-activity" key={activity.title} data-reveal><span className="lab-activity-index">0{index + 1}</span><div><h3>{activity.title}</h3><p>{activity.description}</p></div></article>)}
+        </div>
+        <aside className="lab-focus" data-reveal><span className="section-index">CURRENT AREAS OF EXPLORATION</span><ul>{content.lab_focus.map((item) => <li key={item}>{item}</li>)}</ul><p>{content.lab_note}</p><strong>{content.lab_emphasis}</strong></aside>
+      </div>
     </section>
   );
 }
@@ -119,7 +141,7 @@ export default async function Home() {
   return (
     <main className="portfolio-page" id="top">
       <div className="top-frame">
-        <Navbar brand="Mechanizo" />
+        <Navbar brand={content.brand} />
         <section className="hero-card" aria-labelledby="hero-title">
           <span className="hero-card-grain" aria-hidden="true" />
           <div className="hero-stage">
@@ -142,28 +164,34 @@ export default async function Home() {
       </div>
 
       <section className="about-section section-wrap" id="about" aria-labelledby="about-title">
-        <div className="about-top" data-reveal><div className="about-stamp"><Asterisk size={26} strokeWidth={1.1} /><span>ABOUT<br />THE MAKER</span></div><span className="section-index">A PERSON BEFORE A PORTFOLIO</span><span className="about-scribble" aria-hidden="true">✳</span></div>
-        <div className="about-content" data-reveal><h2 id="about-title">{content.about_heading}</h2><div className="about-copy">{content.about_body.split("\n").filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}<ul className="focus-list">{content.focus_areas.slice(0, 4).map((focus, index) => <li key={`${focus}-${index}`}><span>0{index + 1}</span>{focus}</li>)}</ul></div></div>
-        <span className="about-bottom-mark">SOMEWHERE BETWEEN THE IDEA AND THE DETAIL <ArrowDownRight size={14} /></span>
+        <div className="about-top" data-reveal><div className="about-stamp"><Asterisk size={26} strokeWidth={1.1} /><span>ABOUT<br />ME</span></div><span className="section-index">THE ENGINEER BEHIND THE PROJECTS</span><span className="about-scribble" aria-hidden="true">✳</span></div>
+        <div className="about-content" data-reveal><h2 id="about-title">{content.about_heading}</h2><div className="about-copy">{content.about_body.split("\n").filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}<div className="about-drives"><h3>{content.about_drives_heading}</h3><p>{content.about_drives}</p></div><p className="about-emphasis"><strong>{content.about_emphasis}</strong></p><ul className="focus-list">{content.focus_areas.slice(0, 5).map((focus, index) => <li key={`${focus}-${index}`}><span>0{index + 1}</span>{focus}</li>)}</ul></div></div>
+        <span className="about-bottom-mark">BUILDING TECHNOLOGY · SOLVING PROBLEMS <ArrowDownRight size={14} /></span>
       </section>
 
-      <ProjectSection projects={projects} />
-      <SkillsSection groups={content.skills} />
-      <ExperienceSection entries={content.experience} resumeUrl={content.resume_url} />
+      <ProjectSection projects={projects} content={content} />
+      <SkillsSection content={content} />
+      <ExperienceSection content={content} />
       <EducationSection entries={content.education} />
+      <LabSection content={content} />
       <Services content={content} />
       <ArticlesSection entries={content.articles} />
       <TestimonialsSection entries={content.testimonials} />
 
       <section className="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
         <div className="contact-card" data-reveal><span className="contact-spark contact-spark--one"><Asterisk size={64} strokeWidth={0.8} /></span><span className="contact-spark contact-spark--two"><Asterisk size={25} strokeWidth={1} /></span>
-          <div className="contact-card-top"><span className="section-index">03 <span>—</span> YOUR TURN</span><span className="contact-status"><i /> GOOD THINGS START WITH A NOTE</span></div>
-          <div className="contact-main"><div><p className="eyebrow contact-eyebrow">{content.location} · ALWAYS HAPPY TO CHAT</p><h2 id="contact-title">{content.contact_heading}</h2><p className="contact-copy">{content.contact_body}</p></div><a className="contact-email" href={`mailto:${content.email}`} aria-label={`Email ${content.full_name}`}><span>Tell me what’s on your mind</span><span className="contact-arrow"><ArrowUpRight size={23} /></span></a></div>
-          <div className="contact-bottom"><span>NO PITCH DECK NEEDED. JUST SAY HELLO.</span><span>THOUGHTFUL THINGS, TOGETHER <Asterisk size={13} /></span></div>
+          <div className="contact-card-top"><span className="section-index">03 <span>—</span> YOUR TURN</span><span className="contact-status"><i /> BUILD SOMETHING MEANINGFUL</span></div>
+          <div className="contact-main">
+            <div className="contact-copy-block"><p className="eyebrow contact-eyebrow">{content.location}</p><h2 id="contact-title">{content.contact_heading}</h2><p className="contact-copy">{content.contact_body}</p>
+              <div className="contact-links"><a href={`mailto:${content.email}`}>{content.email}</a>{content.social_links.map((social) => <a key={`${social.label}-${social.url}`} href={social.url} target="_blank" rel="noreferrer">{social.label} <ArrowUpRight size={13} /></a>)}</div>
+            </div>
+            {content.email && <ContactForm email={content.email} />}
+          </div>
+          <div className="contact-bottom"><span>{content.contact_closing}</span><span>LET&apos;S CONNECT & BUILD <Asterisk size={13} /></span></div>
         </div>
       </section>
 
-      <footer className="site-footer"><a href="#top" className="footer-brand" aria-label="Back to top">Mechanizo<span>.</span><ArrowUpRight size={14} /></a><span className="footer-made">Made with patience, and probably too much coffee.</span><div className="footer-socials">{content.social_links.map((social, index) => <a key={`${social.url}-${index}`} href={social.url} target="_blank" rel="noreferrer">{social.label}<Arrow size={12} /></a>)}{content.email && <a href={`mailto:${content.email}`}>Email<Arrow size={12} /></a>}</div><span className="footer-year">© {new Date().getFullYear()}</span></footer>
+      <footer className="site-footer"><a href="#top" className="footer-brand" aria-label="Back to top">{content.brand}<span>.</span><ArrowUpRight size={14} /></a><span className="footer-made">Engineering ideas into practical solutions.</span><div className="footer-socials">{content.social_links.map((social, index) => <a key={`${social.url}-${index}`} href={social.url} target="_blank" rel="noreferrer">{social.label}<Arrow size={12} /></a>)}{content.email && <a href={`mailto:${content.email}`}>Email<Arrow size={12} /></a>}</div><span className="footer-year">© {new Date().getFullYear()}</span></footer>
       <RevealObserver />
     </main>
   );

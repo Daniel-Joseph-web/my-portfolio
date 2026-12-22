@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import type { PortfolioProject } from "@/types/portfolio";
 
 const abstractArt: Record<string, string> = {
@@ -46,7 +46,8 @@ export function ProjectCard({ project, index }: { project: PortfolioProject; ind
           <p className="eyebrow project-category">{project.category}</p>
           <h3><a href={href || "#contact"} target={href ? "_blank" : undefined} rel={href ? "noreferrer" : undefined}>{project.title}</a></h3>
           <p className="project-description">{project.description}</p>
-          <ul className="tag-list" aria-label="Technologies">{project.tags.slice(0, 4).map((tag) => <li key={tag}>{tag}</li>)}</ul>
+          <ul className="tag-list" aria-label="Technologies">{project.tags.slice(0, 5).map((tag) => <li key={tag}>{tag}</li>)}</ul>
+          {(project.key_features.length > 0 || project.learning) && <details className="project-details"><summary>Project details <ChevronDown size={15} /></summary>{project.key_features.length > 0 && <ul>{project.key_features.map((feature) => <li key={feature}>{feature}</li>)}</ul>}{project.learning && <p><strong>Engineering focus:</strong> {project.learning}</p>}</details>}
         </div>
         <span className="project-number" aria-hidden="true">0{index + 1}<ArrowUpRight size={15} /></span>
       </div>

@@ -9,11 +9,11 @@ import { MediaUpload } from "@/components/admin/MediaUpload";
 import { SaveButton } from "@/components/admin/SaveButton";
 
 const blankProject: PortfolioProject = {
-  id: "", slug: "", title: "", subtitle: "", category: "Software engineering", description: "", year: "2026", tags: [], project_url: null, repo_url: null, cover_image_url: null, accent: "#6957e8", is_featured: false, is_published: false, sort_order: 0,
+  id: "", slug: "", title: "", subtitle: "", category: "Software engineering", description: "", year: "2026", tags: [], key_features: [], learning: "", project_url: null, repo_url: null, cover_image_url: null, accent: "#6957e8", is_featured: false, is_published: false, sort_order: 0,
 };
 
-function Field({ label, children, className = "" }: { label: string; children: React.ReactNode; className?: string }) {
-  return <label className={`cms-field ${className}`}><span className="cms-field-label">{label}</span>{children}</label>;
+function Field({ label, hint, children, className = "" }: { label: string; hint?: string; children: React.ReactNode; className?: string }) {
+  return <label className={`cms-field ${className}`}><span className="cms-field-label">{label}{hint && <span className="cms-field-hint">{hint}</span>}</span>{children}</label>;
 }
 
 function ProjectEditor({ project, onCancel }: { project: PortfolioProject; onCancel: () => void }) {
@@ -31,6 +31,8 @@ function ProjectEditor({ project, onCancel }: { project: PortfolioProject; onCan
         <Field label="Your project story" ><textarea name="description" defaultValue={project.description} rows={4} maxLength={1800} placeholder="What does it do? What part did you build?" /></Field>
         <div className="cms-fields-grid"><Field label="Year"><input name="year" defaultValue={project.year} maxLength={20} placeholder="2026" /></Field><Field label="Display order"><input name="sort_order" type="number" defaultValue={project.sort_order} min={-1000} max={1000} /></Field></div>
         <Field label="Tools & technologies" ><input name="tags" defaultValue={project.tags.join(", ")} maxLength={300} placeholder="TypeScript, Next.js, Supabase" /></Field>
+        <Field label="Key features" hint="One per line"><textarea name="key_features" defaultValue={project.key_features.join("\n")} rows={5} maxLength={1600} placeholder="What does this project do?" /></Field>
+        <Field label="Engineering focus / what I learned"><textarea name="learning" defaultValue={project.learning} rows={3} maxLength={1200} placeholder="Technical decisions, challenges, or learning" /></Field>
         <Field label="Live project link"><input type="url" name="project_url" defaultValue={project.project_url ?? ""} placeholder="https://…" /></Field>
         <Field label="Source code link"><input type="url" name="repo_url" defaultValue={project.repo_url ?? ""} placeholder="https://github.com/…" /></Field>
         <Field label="Cover image URL"><input name="cover_image_url" value={cover} onChange={(event) => setCover(event.target.value)} placeholder="Upload an image or paste its URL" /></Field>

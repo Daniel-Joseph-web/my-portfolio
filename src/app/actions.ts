@@ -81,16 +81,41 @@ export async function saveSiteSettings(formData: FormData) {
     portrait_url: field(formData, "portrait_url"),
     about_heading: field(formData, "about_heading"),
     about_body: field(formData, "about_body"),
+    about_drives_heading: field(formData, "about_drives_heading"),
+    about_drives: field(formData, "about_drives"),
+    about_emphasis: field(formData, "about_emphasis"),
     focus_areas: splitLines(field(formData, "focus_areas")),
+    projects_heading: field(formData, "projects_heading"),
+    projects_intro: field(formData, "projects_intro"),
+    project_philosophy_heading: field(formData, "project_philosophy_heading"),
+    project_philosophy: field(formData, "project_philosophy"),
+    project_philosophy_link: field(formData, "project_philosophy_link"),
+    services_heading: field(formData, "services_heading"),
+    services_intro: field(formData, "services_intro"),
     services: splitCards(field(formData, "services")),
+    skills_heading: field(formData, "skills_heading"),
+    skills_intro: field(formData, "skills_intro"),
+    skills_approach_heading: field(formData, "skills_approach_heading"),
+    skills_approach: field(formData, "skills_approach"),
     skills: splitRows(field(formData, "skills")).map(([title = "", items = ""]) => ({ title, items: items.split(",").map((item) => item.trim()).filter(Boolean) })).filter((group) => group.title && group.items.length),
+    experience_heading: field(formData, "experience_heading"),
+    experience_intro: field(formData, "experience_intro"),
+    experience_looking_for_heading: field(formData, "experience_looking_for_heading"),
+    experience_looking_for: field(formData, "experience_looking_for"),
     experience: splitRows(field(formData, "experience")).map(([period = "", role = "", organization = "", summary = ""]) => ({ period, role, organization, summary })).filter((entry) => entry.role),
     education: splitRows(field(formData, "education")).map(([qualification = "", institution = "", period = "", details = ""]) => ({ qualification, institution, period, details })).filter((entry) => entry.qualification),
+    lab_heading: field(formData, "lab_heading"),
+    lab_intro: field(formData, "lab_intro"),
+    lab_activities: splitCards(field(formData, "lab_activities")),
+    lab_focus: splitLines(field(formData, "lab_focus")),
+    lab_note: field(formData, "lab_note"),
+    lab_emphasis: field(formData, "lab_emphasis"),
     testimonials: splitRows(field(formData, "testimonials")).map(([quote = "", author = "", role = ""]) => ({ quote, author, role })).filter((entry) => entry.quote && entry.author),
     articles: splitRows(field(formData, "articles")).map(([title = "", summary = "", url = "", year = ""]) => ({ title, summary, url, year })).filter((entry) => entry.title),
     resume_url: field(formData, "resume_url"),
     contact_heading: field(formData, "contact_heading"),
     contact_body: field(formData, "contact_body"),
+    contact_closing: field(formData, "contact_closing"),
     email: field(formData, "email"),
     social_links: splitCards(field(formData, "social_links")).map(({ title, description }) => ({ label: title, url: description })),
     site_title: field(formData, "site_title"),
@@ -98,7 +123,8 @@ export async function saveSiteSettings(formData: FormData) {
     location: field(formData, "location"),
   };
 
-  if (content.brand.length > 100 || content.hero_title.length > 180 || content.about_body.length > 5000 || field(formData, "skills").length > 2400 || field(formData, "experience").length > 3000 || field(formData, "education").length > 2400 || field(formData, "testimonials").length > 3000 || field(formData, "articles").length > 3000) {
+  const boundedInputs: [string, number][] = [["brand", 100], ["hero_title", 180], ["about_body", 5000], ["about_drives", 1000], ["projects_intro", 1000], ["project_philosophy", 1000], ["skills", 6000], ["skills_approach", 1200], ["experience", 6000], ["experience_intro", 1200], ["experience_looking_for", 1200], ["education", 3000], ["lab_activities", 4000], ["lab_focus", 1500], ["lab_note", 1200], ["services", 3000], ["testimonials", 3000], ["articles", 3000], ["contact_body", 1200], ["contact_closing", 400]];
+  if (boundedInputs.some(([name, limit]) => field(formData, name).length > limit)) {
     redirect("/admin/settings?message=Some%20content%20is%20longer%20than%20the%20allowed%20limit");
   }
   const resourceLinks = [content.resume_url, ...content.articles.map((article) => article.url)].filter(Boolean);
@@ -150,6 +176,8 @@ export async function saveProject(formData: FormData) {
     description: field(formData, "description"),
     year: field(formData, "year"),
     tags: field(formData, "tags"),
+    key_features: field(formData, "key_features"),
+    learning: field(formData, "learning"),
     project_url: field(formData, "project_url"),
     repo_url: field(formData, "repo_url"),
     cover_image_url: field(formData, "cover_image_url"),
@@ -160,8 +188,8 @@ export async function saveProject(formData: FormData) {
   });
   if (!parsed.success) redirect(`/admin/projects?message=${encodeURIComponent(parsed.error.issues[0]?.message ?? "Please check the project details")}`);
 
-  const { id, tags, ...input } = parsed.data;
-  const project = { ...input, tags: splitLines(tags.replaceAll(",", "\n")) };
+  const { id, tags, key_features, ...input } = parsed.data;
+  const project = { ...input, tags: splitLines(tags.replaceAll(",", "\n")), key_features: splitLines(key_features) };
   const query = id
     ? supabase.from("projects").update(project).eq("id", id)
     : supabase.from("projects").insert(project);

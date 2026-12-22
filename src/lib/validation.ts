@@ -22,6 +22,8 @@ export const projectInput = z.object({
   description: z.string().trim().max(1800).default(""),
   year: z.string().trim().max(20).default(""),
   tags: z.string().trim().max(300).default(""),
+  key_features: z.string().trim().max(1600).default(""),
+  learning: z.string().trim().max(1200).default(""),
   project_url: optionalHttpsUrl,
   repo_url: optionalHttpsUrl,
   cover_image_url: optionalHttpsUrl,
