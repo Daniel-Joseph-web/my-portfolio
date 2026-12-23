@@ -1,3 +1,5 @@
+export type PortfolioTheme = "orange" | "violet" | "blue" | "teal" | "rose";
+
 export type SocialLink = {
   label: string;
   url: string;
@@ -105,6 +107,7 @@ export type SiteContent = {
   site_title: string;
   site_description: string;
   location: string;
+  theme_accent: PortfolioTheme;
 };
 
 export type PortfolioEntryKind = "experience" | "lab" | "skill_group" | "article" | "achievement" | "document";

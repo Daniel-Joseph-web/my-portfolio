@@ -13,6 +13,14 @@ const socials = (items: { label: string; url: string }[]) => items.map(({ label,
 const educationEntries = (items: SiteContent["education"]) => items.map(({ qualification, institution, period, details }) => `${qualification} | ${institution} | ${period} | ${details}`).join("\n");
 const testimonials = (items: SiteContent["testimonials"]) => items.map(({ quote, author, role }) => `${quote} | ${author} | ${role}`).join("\n");
 
+const accentPalettes = [
+  { value: "orange", label: "Mechanizo orange", color: "#FF7900", note: "Current brand accent" },
+  { value: "violet", label: "Violet", color: "#8173FF", note: "Bright and expressive" },
+  { value: "blue", label: "Electric blue", color: "#3197FF", note: "Technical and crisp" },
+  { value: "teal", label: "Teal", color: "#13B89B", note: "Fresh and balanced" },
+  { value: "rose", label: "Rose", color: "#EA5378", note: "Warm and vivid" },
+] as const;
+
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return <label className="cms-field"><span className="cms-field-label">{label}{hint && <span className="cms-field-hint">{hint}</span>}</span>{children}</label>;
 }
@@ -107,7 +115,20 @@ export function SettingsForm({ content }: { content: SiteContent }) {
       </section>
 
       <section className="cms-panel">
-        <PanelHeading number="10" title="Browser & search">A clear title and description help search engines describe your site.</PanelHeading>
+        <PanelHeading number="10" title="Global accent colour">Choose one palette for highlights across the public portfolio.</PanelHeading>
+        <fieldset className="theme-palette-fieldset">
+          <legend className="cms-field-label">Portfolio accent</legend>
+          <div className="theme-palette-grid">{accentPalettes.map((palette) => <label className={`theme-palette-option${content.theme_accent === palette.value ? " is-selected" : ""}`} key={palette.value}>
+            <input className="theme-palette-radio" type="radio" name="theme_accent" value={palette.value} defaultChecked={content.theme_accent === palette.value} />
+            <span className="theme-palette-swatch" style={{ "--palette-color": palette.color } as React.CSSProperties} aria-hidden="true" />
+            <span className="theme-palette-copy"><strong>{palette.label}</strong><small>{palette.note}</small></span>
+          </label>)}</div>
+          <p className="theme-palette-help">This updates accent highlights, links, buttons and glow details site-wide. Dark surfaces and text contrast stay consistent.</p>
+        </fieldset>
+      </section>
+
+      <section className="cms-panel">
+        <PanelHeading number="11" title="Browser & search">A clear title and description help search engines describe your site.</PanelHeading>
         <Field label="Browser title"><input name="site_title" defaultValue={content.site_title} maxLength={140} /></Field>
         <Field label="Short description"><textarea name="site_description" defaultValue={content.site_description} rows={2} maxLength={260} /></Field>
       </section>

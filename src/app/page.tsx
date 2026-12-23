@@ -151,10 +151,10 @@ function ArticlesSection({ entries }: { entries: SiteContent["articles"] }) {
 export default async function Home() {
   const { content, projects, entries, configured, published } = await getPortfolio();
   if (configured && !published) {
-    return <main className="coming-soon"><Asterisk size={42} strokeWidth={1} /><p className="eyebrow">A LITTLE WORK IN PROGRESS</p><h1>Good things<br /><em>take shape.</em></h1><p>I’m putting a few thoughtful touches in place. Do say hello in the meantime.</p><a className="button button--white" href={`mailto:${content.email}`}>Write me a note <ArrowUpRight size={15} /></a><small>Daniel Joseph · Engineer</small></main>;
+    return <main className="coming-soon" data-theme={content.theme_accent || "orange"}><Asterisk size={42} strokeWidth={1} /><p className="eyebrow">A LITTLE WORK IN PROGRESS</p><h1>Good things<br /><em>take shape.</em></h1><p>I’m putting a few thoughtful touches in place. Do say hello in the meantime.</p><a className="button button--white" href={`mailto:${content.email}`}>Write me a note <ArrowUpRight size={15} /></a><small>Daniel Joseph · Engineer</small></main>;
   }
   return (
-    <main className="portfolio-page" id="top">
+    <main className="portfolio-page" data-theme={content.theme_accent || "orange"} id="top">
       <PortfolioAnalytics />
       <div className="top-frame">
         <Navbar brand="Mechanizo" visibleSections={{ skills: content.skills.length > 0, experience: content.experience.length > 0 || Boolean(content.resume_url), education: content.education.length > 0, writing: content.articles.length > 0, achievements: content.achievements.length > 0, documents: entries.some((entry) => entry.kind === "document") && entries.some((entry) => entry.is_published) && published, testimonials: content.testimonials.length > 0 }} />

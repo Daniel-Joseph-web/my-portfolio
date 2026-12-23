@@ -88,6 +88,7 @@ export const defaultContent: SiteContent = {
   site_title: "Joseph Daniel — Computer Engineering",
   site_description: "Computer Engineering student building practical solutions across embedded systems, software, IoT, robotics and AI.",
   location: "Ile-Ife, Osun State, Nigeria",
+  theme_accent: "orange",
 };
 
 export const starterProjects: PortfolioProject[] = [
