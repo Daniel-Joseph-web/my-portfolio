@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { requirePortfolioAdmin } from "@/lib/auth";
 import { entryInput, projectInput } from "@/lib/validation";
 
@@ -27,45 +26,6 @@ function splitRows(value: string) {
 
 function fullPath(path: string) {
   revalidatePath(path);
-}
-
-export async function signUpAdmin(formData: FormData) {
-  const email = field(formData, "email").toLowerCase();
-  const password = field(formData, "password");
-  const allowed = process.env.PORTFOLIO_ADMIN_EMAIL?.trim().toLowerCase();
-  const supabase = await createSupabaseServerClient();
-  if (!supabase) redirect("/admin/sign-in?message=Supabase%20is%20not%20configured");
-  if (!allowed || email !== allowed) redirect("/admin/sign-in?message=This%20email%20is%20not%20authorized");
-  if (password.length < 12) redirect("/admin/sign-in?message=Use%20a%20password%20with%20at%20least%2012%20characters");
-
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const { error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: { emailRedirectTo: `${siteUrl}/auth/callback?next=/admin` },
-  });
-
-  if (error) redirect(`/admin/sign-in?message=${encodeURIComponent(error.message)}`);
-  redirect("/admin/sign-in?message=Check%20your%20inbox%20to%20confirm%20your%20admin%20account.");
-}
-
-export async function signInAdmin(formData: FormData) {
-  const email = field(formData, "email").toLowerCase();
-  const password = field(formData, "password");
-  const allowed = process.env.PORTFOLIO_ADMIN_EMAIL?.trim().toLowerCase();
-  const supabase = await createSupabaseServerClient();
-  if (!supabase) redirect("/admin/sign-in?message=Supabase%20is%20not%20configured");
-  if (!allowed || email !== allowed) redirect("/admin/sign-in?message=This%20email%20is%20not%20authorized");
-
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) redirect(`/admin/sign-in?message=${encodeURIComponent(error.message)}`);
-  redirect("/admin");
-}
-
-export async function signOutAdmin() {
-  const supabase = await createSupabaseServerClient();
-  if (supabase) await supabase.auth.signOut();
-  redirect("/admin/sign-in");
 }
 
 export async function saveSiteSettings(formData: FormData) {

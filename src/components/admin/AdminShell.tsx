@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Aperture, BookOpen, BriefcaseBusiness, ChartNoAxesCombined, FileText, FlaskConical, LayoutDashboard, LogOut, Mail, Settings2, Trophy, UserRound } from "lucide-react";
-import { signOutAdmin } from "@/app/actions";
+import { Activity, Aperture, BookOpen, BriefcaseBusiness, ChartNoAxesCombined, FileText, FlaskConical, LayoutDashboard, Mail, Settings2, Trophy, UserRound } from "lucide-react";
+import { FirebaseSessionSync } from "@/components/admin/FirebaseSessionSync";
+import { SignOutButton } from "@/components/admin/SignOutButton";
 import type { ReactNode } from "react";
 
 const nav = [
@@ -24,6 +25,7 @@ const nav = [
 export function AdminShell({ children, name, preview = false }: { children: ReactNode; name: string; preview?: boolean }) {
   const pathname = usePathname();
   return <div className="admin-frame">
+    {!preview && <FirebaseSessionSync />}
     <aside className="admin-sidebar">
       <Link className="admin-brand" href={preview ? "/admin/preview" : "/admin"} aria-label="Mechanizo portfolio studio"><Image className="admin-brand-logo" src="/images/daniel-joseph-mark.png" alt="" width={66} height={22} /><span className="admin-brand-copy">MECHANIZO<small>PORTFOLIO STUDIO</small></span></Link>
       <p className="admin-label">WORKSPACE</p>
@@ -38,6 +40,6 @@ export function AdminShell({ children, name, preview = false }: { children: Reac
       })}</nav>
       <div className="admin-sidebar-bottom"><div className="admin-support"><span className="support-icon"><ChartNoAxesCombined size={17} /></span><strong>Built for your work.</strong><p>Projects, experiments and details live in one secure place.</p></div><div className="admin-person"><span className="admin-avatar">{name.trim().charAt(0).toUpperCase() || "D"}</span><span className="admin-person-info"><strong>{name}</strong><small>PORTFOLIO OWNER</small></span></div></div>
     </aside>
-    <div className="admin-main-column"><header className="admin-topbar"><span><span className="status-dot" /> {preview ? "READ-ONLY DESIGN PREVIEW" : "PRIVATE WORKSPACE"}</span><div className="admin-top-actions"><Link href="/" target="_blank">View live portfolio <span aria-hidden="true">↗</span></Link>{preview ? <Link className="admin-preview-exit" href="/admin/sign-in">Exit preview</Link> : <form action={signOutAdmin}><button type="submit" aria-label="Sign out"><LogOut size={16} /></button></form>}</div></header><main className="admin-main">{children}</main></div>
+    <div className="admin-main-column"><header className="admin-topbar"><span><span className="status-dot" /> {preview ? "READ-ONLY DESIGN PREVIEW" : "PRIVATE WORKSPACE"}</span><div className="admin-top-actions"><Link href="/" target="_blank">View live portfolio <span aria-hidden="true">↗</span></Link>{preview ? <Link className="admin-preview-exit" href="/admin/sign-in">Exit preview</Link> : <SignOutButton />}</div></header><main className="admin-main">{children}</main></div>
   </div>;
 }

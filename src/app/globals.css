@@ -1547,6 +1547,9 @@ a.article-row:hover > svg { transform:translate(2px,-2px); }
 .auth-demo-link { display:flex; align-items:center; justify-content:center; gap:6px; margin:17px 0 0; color:#aaa; font-size:11px; }
 .auth-demo-link a { display:inline-flex; align-items:center; gap:4px; color:var(--portfolio-accent-soft); font-weight:650; }
 .auth-demo-link a:hover { color:#ffbd8a; }
+.auth-google-button { gap:12px; }
+.auth-google-button .google-mark { display:inline-flex; width:18px; flex:0 0 18px; justify-content:center; font-family:Arial,sans-serif; font-size:17px; font-weight:800; color:#4285f4; }
+.auth-google-button:disabled { cursor:wait; opacity:.72; }
 .admin-nav-disabled { min-height:44px; position:relative; display:flex; align-items:center; gap:12px; padding:0 11px; border-radius:9px; color:#777; font-size:12px; opacity:.66; cursor:not-allowed; }
 .admin-nav-disabled.active { color:var(--portfolio-accent); background:linear-gradient(90deg,color-mix(in srgb, var(--portfolio-accent) 13%, transparent),color-mix(in srgb, var(--portfolio-accent) 4%, transparent)); opacity:1; }
 .admin-preview-exit { color:var(--portfolio-accent-soft)!important; font-size:10px!important; }

@@ -3,6 +3,7 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { FileUp, LoaderCircle } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { getCurrentFirebaseUser } from "@/lib/firebase/client";
 
 export function DocumentUpload({ onUploaded }: { onUploaded: (url: string) => void }) {
   const input = useRef<HTMLInputElement>(null);
@@ -15,9 +16,9 @@ export function DocumentUpload({ onUploaded }: { onUploaded: (url: string) => vo
     setBusy(true); setNotice("");
     try {
       const supabase = createSupabaseBrowserClient();
-      const { data: { user }, error: authError } = await supabase.auth.getUser();
-      if (authError || !user) throw new Error("Sign in again before uploading.");
-      const path = `${user.id}/documents/${crypto.randomUUID()}.pdf`;
+      const user = await getCurrentFirebaseUser();
+      if (!user) throw new Error("Sign in again before uploading.");
+      const path = `${user.uid}/documents/${crypto.randomUUID()}.pdf`;
       const { error } = await supabase.storage.from("portfolio-media").upload(path, file, { cacheControl: "3600", contentType: file.type, upsert: false });
       if (error) throw error;
       onUploaded(supabase.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl);

@@ -5,6 +5,7 @@ import { Aperture, ArrowUpRight, FilePlus2, ImagePlus, LoaderCircle, Pencil, Plu
 import type { PortfolioEntry, PortfolioEntryKind } from "@/types/portfolio";
 import { deleteEntry, saveEntry } from "@/app/actions";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { getCurrentFirebaseUser } from "@/lib/firebase/client";
 import { SaveButton } from "@/components/admin/SaveButton";
 
 const settings: Record<PortfolioEntryKind, { title: string; description: string; create: string; fields: { key: string; label: string; hint?: string; area?: boolean; placeholder?: string }[]; media: boolean }> = {
@@ -37,12 +38,12 @@ function EntryEditor({ kind, initial, onClose }: { kind: PortfolioEntryKind; ini
     setUploading(true); setUploadState("");
     try {
       const supabase = createSupabaseBrowserClient();
-      const { data: { user }, error: authError } = await supabase.auth.getUser();
-      if (authError || !user) throw new Error("Sign in again before uploading.");
+      const user = await getCurrentFirebaseUser();
+      if (!user) throw new Error("Sign in again before uploading.");
       const links: string[] = [];
       for (const file of files) {
         const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
-        const path = `${user.id}/${kind}/${crypto.randomUUID()}.${ext}`;
+        const path = `${user.uid}/${kind}/${crypto.randomUUID()}.${ext}`;
         const { error } = await supabase.storage.from("portfolio-media").upload(path, file, { cacheControl: "31536000", contentType: file.type, upsert: false });
         if (error) throw error;
         links.push(supabase.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl);

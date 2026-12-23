@@ -2,6 +2,7 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { ImagePlus, LoaderCircle, X } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { getCurrentFirebaseUser } from "@/lib/firebase/client";
 export function ProjectGalleryUpload({ urls, onChange }: { urls: string[]; onChange: (urls: string[]) => void }) {
   const input = useRef<HTMLInputElement>(null); const [busy, setBusy] = useState(false); const [status, setStatus] = useState("");
   async function upload(event: ChangeEvent<HTMLInputElement>) {
@@ -10,10 +11,10 @@ export function ProjectGalleryUpload({ urls, onChange }: { urls: string[]; onCha
     if (!valid) { setStatus("Use JPG, PNG, WebP or AVIF images up to 5 MB each."); return; }
     setBusy(true); setStatus("");
     try {
-      const supabase = createSupabaseBrowserClient(); const { data: { user }, error: authError } = await supabase.auth.getUser();
-      if (authError || !user) throw new Error("Sign in again before uploading.");
+      const supabase = createSupabaseBrowserClient(); const user = await getCurrentFirebaseUser();
+      if (!user) throw new Error("Sign in again before uploading.");
       const uploaded: string[] = [];
-      for (const file of files) { const ext = file.type.split("/")[1]?.replace("jpeg","jpg") || "jpg"; const path = `${user.id}/projects/${crypto.randomUUID()}.${ext}`; const { error } = await supabase.storage.from("portfolio-media").upload(path,file,{cacheControl:"31536000",contentType:file.type,upsert:false}); if (error) throw error; uploaded.push(supabase.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl); }
+      for (const file of files) { const ext = file.type.split("/")[1]?.replace("jpeg","jpg") || "jpg"; const path = `${user.uid}/projects/${crypto.randomUUID()}.${ext}`; const { error } = await supabase.storage.from("portfolio-media").upload(path,file,{cacheControl:"31536000",contentType:file.type,upsert:false}); if (error) throw error; uploaded.push(supabase.storage.from("portfolio-media").getPublicUrl(path).data.publicUrl); }
       onChange([...urls,...uploaded]); setStatus(`${uploaded.length} image${uploaded.length===1?"":"s"} uploaded. Save the project to keep them.`);
     } catch(error) { setStatus(error instanceof Error ? error.message : "Upload failed. Try again."); }
     finally { setBusy(false); }

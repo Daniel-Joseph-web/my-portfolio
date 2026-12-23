@@ -3,6 +3,7 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { ImageUp, LoaderCircle, Upload } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { getCurrentFirebaseUser } from "@/lib/firebase/client";
 
 const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 
@@ -23,10 +24,10 @@ export function MediaUpload({ onUploaded }: { onUploaded: (url: string) => void 
     setStatus("");
     try {
       const supabase = createSupabaseBrowserClient();
-      const { data: { user }, error: authError } = await supabase.auth.getUser();
-      if (authError || !user) throw new Error("Sign in again to upload an image.");
+      const user = await getCurrentFirebaseUser();
+      if (!user) throw new Error("Sign in again to upload an image.");
       const extension = file.type.split("/")[1]?.replace("jpeg", "jpg") || "jpg";
-      const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+      const path = `${user.uid}/${crypto.randomUUID()}.${extension}`;
       const { error } = await supabase.storage.from("portfolio-media").upload(path, file, {
         cacheControl: "31536000",
         contentType: file.type,
