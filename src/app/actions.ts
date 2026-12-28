@@ -105,7 +105,8 @@ export async function saveSiteSettings(formData: FormData) {
     redirect("/admin/settings?message=Portrait%20URL%20must%20start%20with%20%2F%20or%20https%3A%2F%2F");
   }
 
-  const { data: previousSettings } = await supabase.from("portfolio_settings").select("content").eq("id", 1).maybeSingle();
+  const { data: previousSettings, error: settingsReadError } = await supabase.from("portfolio_settings").select("content").eq("id", 1).maybeSingle();
+  if (settingsReadError) redirect(`/admin/settings?message=${encodeURIComponent(settingsReadError.message)}`);
   const previousContent = previousSettings?.content ?? {};
   const settingsContent = {
     ...content,
@@ -257,7 +258,7 @@ export async function updateMessage(formData: FormData) {
   const operation = field(formData, "operation");
   if (!/^[0-9a-f-]{36}$/i.test(id) || !["read", "unread", "archive", "unarchive"].includes(operation)) redirect("/admin/messages?message=Invalid%20message%20action");
   const update = operation === "read" ? { is_read: true } : operation === "unread" ? { is_read: false } : operation === "archive" ? { is_archived: true } : { is_archived: false };
-  const { error } = await supabase.from("contact_messages").update(update).eq("id", id);
+  const { error } = await supabase.from("contact_messages").update(update).eq("id", id).select("id").single();
   if (error) redirect(`/admin/messages?message=${encodeURIComponent(error.message)}`);
   fullPath("/admin/messages");
   fullPath("/admin");

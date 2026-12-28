@@ -39,6 +39,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "This Google account is not authorized for the portfolio dashboard." }, { status: 403 });
     }
 
+    // Supabase needs role=authenticated on Firebase JWTs to select the authenticated RLS role.
+    // Only grant that claim after the same server-side allowlist checks above.
+    const user = await auth.getUser(claims.uid);
+    if (user.customClaims?.role !== "authenticated") {
+      await auth.setCustomUserClaims(claims.uid, { ...user.customClaims, role: "authenticated" });
+    }
+    if (claims.role !== "authenticated") {
+      return NextResponse.json({ refreshIdToken: true });
+    }
+
     const sessionCookie = await auth.createSessionCookie(idToken, { expiresIn: FIREBASE_SESSION_EXPIRES_IN });
     const response = NextResponse.json({ ok: true });
     response.cookies.set(FIREBASE_SESSION_COOKIE, sessionCookie, cookieOptions(Math.floor(FIREBASE_SESSION_EXPIRES_IN / 1000)));

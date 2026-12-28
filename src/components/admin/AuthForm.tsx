@@ -13,14 +13,21 @@ export function AuthForm({ message }: { message?: string }) {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState(message ?? "");
 
-  async function createServerSession(idToken: string) {
-    const response = await fetch("/api/auth/session", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ idToken }),
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(typeof result.error === "string" ? result.error : "Google sign-in could not be verified.");
+  async function createServerSession(user: import("firebase/auth").User) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const idToken = await user.getIdToken(attempt > 0);
+      const response = await fetch("/api/auth/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idToken }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result.refreshIdToken === true && attempt === 0) continue;
+      if (!response.ok) throw new Error(typeof result.error === "string" ? result.error : "Google sign-in could not be verified.");
+      if (result.ok !== true) throw new Error("The Firebase role claim is still refreshing. Please try signing in again.");
+      return;
+    }
+    throw new Error("Your secure session could not be refreshed. Please try signing in again.");
   }
 
   async function signInWithGoogle() {
@@ -32,13 +39,16 @@ export function AuthForm({ message }: { message?: string }) {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
       const result = await signInWithPopup(auth, provider);
-      await createServerSession(await result.user.getIdToken(true));
+      await createServerSession(result.user);
       router.replace("/admin");
     } catch (error) {
       const auth = getFirebaseAuth();
       if (auth?.currentUser && error instanceof Error && error.message.includes("not authorized")) await signOut(auth);
       await fetch("/api/auth/session", { method: "DELETE" }).catch(() => undefined);
-      setNotice(error instanceof Error ? error.message : "Google sign-in failed. Please try again.");
+      const authCode = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+      setNotice(authCode === "auth/unauthorized-domain"
+        ? `Firebase sign-in is not enabled for ${window.location.hostname}. Add this hostname in Firebase Console under Authentication → Settings → Authorized domains, then retry.`
+        : error instanceof Error ? error.message : "Google sign-in failed. Please try again.");
       setBusy(false);
     }
   }
