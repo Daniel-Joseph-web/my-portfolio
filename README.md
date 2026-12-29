@@ -106,14 +106,14 @@ This repository is the code behind **[daniel-joseph-portfolio.vercel.app](https:
 | Language | TypeScript |
 | Styling | Tailwind CSS 4 |
 | Content & Auth | Supabase (Postgres, Auth, Storage) |
-| Sessions | Firebase Admin |
+| Sessions | Firebase Admin (Google sign-in → httpOnly session cookies) |
 | Icons | lucide-react, simple-icons |
 | Deployment | Vercel |
 
 **What it includes:**
 
 - A public home page that renders published portfolio content only.
-- A private `/admin` CMS — email-allowlisted sign-in, editable site settings, project management, media uploads and a messages inbox.
+- A private `/admin` CMS — Google sign-in allowlisted to the owner's email and verified server-side with Firebase Admin, editable site settings, project management, media uploads and a messages inbox.
 - A dynamic **GitHub engineering workspace** fed live from the public GitHub REST API — statistics, language distribution, recent activity, a repository explorer and a terminal-style commit log, cached server-side for 30 minutes with graceful loading, empty and error states.
 - A contact form backed by server-side validation.
 - Authorization enforced in both server actions and PostgreSQL row-level security — no service-role keys in client code.
