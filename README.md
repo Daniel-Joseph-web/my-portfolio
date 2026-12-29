@@ -14,18 +14,21 @@
 
 ---
 
-```text
-┌──────────────────────────────────────────────────────────────┐
-│  SYSTEM PROFILE                                               │
-├──────────────────────────────────────────────────────────────┤
-│  NAME       : Joseph Daniel                                   │
-│  EDUCATION  : Computer Engineering, OAU                       │
-│  FOCUS      : Hardware + Software Integration                 │
-│  INTERESTS  : Embedded Systems | IoT | Robotics | AI          │
-│  MINDSET    : Learn. Build. Test. Improve.                    │
-│  STATUS     : Continuously Building                           │
-└──────────────────────────────────────────────────────────────┘
-```
+<div align="center">
+
+### `> SYSTEM PROFILE_`
+
+<img src="https://img.shields.io/badge/NAME-Joseph_Daniel-0B0B0D?style=flat-square&labelColor=FF7A18" alt="Name — Joseph Daniel" />
+<img src="https://img.shields.io/badge/EDUCATION-Computer_Engineering_%C2%B7_OAU-0B0B0D?style=flat-square&labelColor=FF7A18" alt="Education — Computer Engineering, Obafemi Awolowo University" />
+<br/>
+<img src="https://img.shields.io/badge/FOCUS-Hardware_%2B_Software_Integration-0B0B0D?style=flat-square&labelColor=FF7A18" alt="Focus — hardware plus software integration" />
+<img src="https://img.shields.io/badge/INTERESTS-Embedded_%C2%B7_IoT_%C2%B7_Robotics_%C2%B7_AI-0B0B0D?style=flat-square&labelColor=FF7A18" alt="Interests — embedded systems, IoT, robotics and AI" />
+
+<br/><br/>
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=15&duration=2000&pause=800&color=FF7A18&center=true&vCenter=true&width=520&height=32&lines=Learn.+Build.+Test.+Improve.;%24+status%3A+continuously+building%E2%80%A6" alt="Animated mindset — Learn. Build. Test. Improve. Status: continuously building." />
+
+</div>
 
 ## `01 / ABOUT_ME`
 
