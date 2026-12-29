@@ -15,6 +15,7 @@ const links: NavLink[] = [
   { href: "#experience", label: "Experience", section: "experience" },
   { href: "#education", label: "Education", section: "education" },
   { href: "#lab", label: "Engineering Lab" },
+  { href: "#github", label: "GitHub Dashboard" },
   { href: "#services", label: "Services" },
   { href: "#writing", label: "Writing", section: "writing" },
   { href: "#achievements", label: "Achievements", section: "achievements" },

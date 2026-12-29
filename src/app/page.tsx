@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Suspense } from "react";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUpRight as Arrow, Asterisk } from "lucide-react";
 import { Navbar } from "@/components/site/Navbar";
 import { ProjectCard } from "@/components/site/ProjectCard";
@@ -7,6 +8,7 @@ import { ContactForm } from "@/components/site/ContactForm";
 import { SocialIcon } from "@/components/site/SocialIcon";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { PortfolioAnalytics } from "@/components/site/PortfolioAnalytics";
+import { GitHubDashboard, GitHubDashboardSkeleton } from "@/components/site/GitHubDashboard";
 import { defaultContent } from "@/lib/defaults";
 import { getPortfolio } from "@/lib/portfolio";
 import type { PortfolioEntry, PortfolioProject, SiteContent } from "@/types/portfolio";
@@ -189,6 +191,9 @@ export default async function Home() {
       <EducationSection entries={content.education} />
       <AchievementsSection entries={content.achievements} />
       <LabSection content={content} />
+      <Suspense fallback={<GitHubDashboardSkeleton content={content} />}>
+        <GitHubDashboard content={content} />
+      </Suspense>
       <Services content={content} />
       <ArticlesSection entries={content.articles} />
       <DocumentsSection entries={entries} />
