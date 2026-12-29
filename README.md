@@ -52,12 +52,16 @@ I believe engineering is more than writing code or connecting components. It is 
 
 | Area | Technologies |
 |---|---|
-| Programming | C / C++ |
-| Microcontrollers | Arduino, ESP32 |
+| Programming Languages | C / C++ · TypeScript · Python |
+| Embedded & Microcontrollers | Arduino, ESP32 |
 | Electronics | Sensors, GPIO, PWM, UART, I2C, SPI |
+| Software & Web Development | Next.js, React, Node.js, REST APIs |
+| Backend & Databases | Supabase, PostgreSQL, Firebase |
 | Simulation | Wokwi |
-| Development | Git, GitHub |
+| Tools & Workflow | Git, GitHub, VS Code, Docker, Vercel |
 | Interests | IoT, Robotics, AI |
+
+*The software side is not theoretical — this portfolio and its owner-managed CMS are built with Next.js, TypeScript, Supabase and Firebase (see `05 / PORTFOLIO_SITE`).*
 
 ## `03 / PROJECTS`
 
