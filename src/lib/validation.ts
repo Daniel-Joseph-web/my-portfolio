@@ -1,10 +1,21 @@
 import { z } from "zod";
+import { EMBEDDED_IMAGE_MAX_CHARS } from "@/lib/storage";
 
 const optionalHttpsUrl = z
   .string()
   .trim()
-  .max(2048)
+  .max(2048, "That link is over the 2048-character limit. Paste a shorter https link, or for images use the Upload image button.")
   .refine((value) => value === "" || /^https?:\/\//i.test(value), "Use a full http or https link.")
+  .transform((value) => value || null);
+
+const optionalCoverImage = z
+  .string()
+  .trim()
+  .max(EMBEDDED_IMAGE_MAX_CHARS, "That pasted image is too large (over ~1.2 MB). Use the Upload image button instead — it accepts files up to 5 MB.")
+  .refine(
+    (value) => value === "" || /^https?:\/\//i.test(value) || /^data:image\/(png|jpe?g|webp|avif);base64,/i.test(value),
+    "Paste a full https image link, paste a copied screenshot, or use the Upload image button.",
+  )
   .transform((value) => value || null);
 
 export const entryInput = z.object({
@@ -41,7 +52,7 @@ export const projectInput = z.object({
   learning: z.string().trim().max(1200).default(""),
   project_url: optionalHttpsUrl,
   repo_url: optionalHttpsUrl,
-  cover_image_url: optionalHttpsUrl,
+  cover_image_url: optionalCoverImage,
   accent: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#6957e8"),
   is_featured: z.boolean().default(false),
   is_published: z.boolean().default(false),
