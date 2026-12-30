@@ -9,6 +9,7 @@ import { SocialIcon } from "@/components/site/SocialIcon";
 import { RevealObserver } from "@/components/site/RevealObserver";
 import { PortfolioAnalytics } from "@/components/site/PortfolioAnalytics";
 import { GitHubDashboard, GitHubDashboardSkeleton } from "@/components/site/GitHubDashboard";
+import { resolveGitHubIdentity } from "@/lib/github";
 import { defaultContent } from "@/lib/defaults";
 import { getPortfolio } from "@/lib/portfolio";
 import type { PortfolioEntry, PortfolioProject, SiteContent } from "@/types/portfolio";
@@ -34,6 +35,7 @@ function ProjectSection({ projects, content }: { projects: PortfolioProject[]; c
   const featured = projects.filter((project) => project.is_featured);
   const cards = (featured.length ? featured : projects).slice(0, 4);
   const github = content.social_links.find((social) => social.label.toLowerCase() === "github")?.url;
+  const repoFallback = resolveGitHubIdentity(content).repositoriesUrl;
   return (
     <section className="work-section section-wrap" id="work" aria-labelledby="work-title">
       <div className="section-heading" data-reveal>
@@ -41,7 +43,7 @@ function ProjectSection({ projects, content }: { projects: PortfolioProject[]; c
         <p>{content.projects_intro}</p>
       </div>
       <div className="projects-grid">
-        {cards.map((project, index) => <div key={project.id} data-reveal style={{ "--reveal-delay": `${index * 110}ms` } as React.CSSProperties}><ProjectCard project={project} index={index} /></div>)}
+        {cards.map((project, index) => <div key={project.id} data-reveal style={{ "--reveal-delay": `${index * 110}ms` } as React.CSSProperties}><ProjectCard project={project} index={index} fallbackHref={repoFallback} /></div>)}
       </div>
       {!cards.length && <p className="work-note">New engineering projects are taking shape.</p>}
       <div className="projects-philosophy" data-reveal>
