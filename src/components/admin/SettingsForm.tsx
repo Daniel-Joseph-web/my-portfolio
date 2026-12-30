@@ -42,7 +42,7 @@ export function SettingsForm({ content }: { content: SiteContent }) {
         <div className="cms-fields-grid"><Field label="Experience figure"><input name="hero_experience_value" defaultValue={content.hero_experience_value} maxLength={20} required /></Field><Field label="Figure unit"><input name="hero_experience_unit" defaultValue={content.hero_experience_unit} maxLength={24} required /></Field></div>
         <Field label="Experience caption"><input name="hero_experience_caption" defaultValue={content.hero_experience_caption} maxLength={100} required /></Field>
         <Field label="Availability"><input name="availability" defaultValue={content.availability} maxLength={140} /></Field>
-        <Field label="Portrait URL"><input name="portrait_url" value={portrait} onChange={(event) => setPortrait(event.target.value)} maxLength={2048} /></Field>
+        <Field label="Portrait URL" hint="Upload a photo, paste an https link, or paste a copied screenshot (stored on save)."><input name="portrait_url" value={portrait} onChange={(event) => setPortrait(event.target.value)} maxLength={1600000} /></Field>
         <MediaUpload onUploaded={setPortrait} />
       </section>
 

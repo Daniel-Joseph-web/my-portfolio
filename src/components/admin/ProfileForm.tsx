@@ -22,7 +22,7 @@ export function ProfileForm({ content }: { content: SiteContent }) {
       <div className="cms-fields-grid"><Field label="Availability status"><input name="availability" defaultValue={content.availability} maxLength={180} placeholder="Open to collaboration" /></Field><Field label="Portfolio headline / title"><input name="hero_title" defaultValue={content.hero_title} maxLength={180} /></Field></div>
     </section>
     <section className="cms-panel"><header className="cms-panel-head"><span><Camera size={16} /> PHOTO & DOCUMENTS</span><p>Public files are served from your Supabase media bucket.</p></header>
-      <Field label="Profile photo URL"><input type="text" name="portrait_url" value={portrait} onChange={(event) => setPortrait(event.target.value)} maxLength={2048} placeholder="Upload a photo or paste a secure URL" /></Field><MediaUpload onUploaded={setPortrait} />
+      <Field label="Profile photo URL" hint="Upload a photo, paste an https link, or paste a copied screenshot (stored on save)."><input type="text" name="portrait_url" value={portrait} onChange={(event) => setPortrait(event.target.value)} maxLength={1600000} placeholder="Upload a photo or paste its URL" /></Field><MediaUpload onUploaded={setPortrait} />
       <Field label="CV / résumé URL"><input type="url" name="resume_url" value={resume} onChange={(event) => setResume(event.target.value)} maxLength={2048} placeholder="Upload a PDF or paste a secure URL" /></Field><DocumentUpload onUploaded={setResume} />
     </section>
     <section className="cms-panel"><header className="cms-panel-head"><span><Globe2 size={16} /> SOCIAL PROFILES</span><p>Leave a field blank to hide that profile.</p></header>

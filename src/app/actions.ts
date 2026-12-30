@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requirePortfolioAdmin } from "@/lib/auth";
+import { EmbeddedImageError, isEmbeddedImage, storeEmbeddedImage } from "@/lib/storage";
 import { entryInput, projectInput } from "@/lib/validation";
 
 function field(formData: FormData, key: string) {
@@ -29,7 +30,7 @@ function fullPath(path: string) {
 }
 
 export async function saveSiteSettings(formData: FormData) {
-  const { supabase } = await requirePortfolioAdmin();
+  const { supabase, user } = await requirePortfolioAdmin();
   const content = {
     brand: field(formData, "brand"),
     full_name: field(formData, "brand"),
@@ -101,7 +102,13 @@ export async function saveSiteSettings(formData: FormData) {
   if (content.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(content.email)) {
     redirect("/admin/settings?message=Please%20enter%20a%20valid%20contact%20email");
   }
-  if (content.portrait_url && !content.portrait_url.startsWith("/") && !/^https:\/\//i.test(content.portrait_url)) {
+  if (content.portrait_url && isEmbeddedImage(content.portrait_url)) {
+    try {
+      content.portrait_url = await storeEmbeddedImage(supabase, user.id, content.portrait_url, "profile");
+    } catch (error) {
+      redirect(`/admin/settings?message=${encodeURIComponent(error instanceof EmbeddedImageError ? error.message : "That image could not be stored. Try the Upload button.")}`);
+    }
+  } else if (content.portrait_url && !content.portrait_url.startsWith("/") && !/^https:\/\//i.test(content.portrait_url)) {
     redirect("/admin/settings?message=Portrait%20URL%20must%20start%20with%20%2F%20or%20https%3A%2F%2F");
   }
 
@@ -143,7 +150,7 @@ export async function setSitePublished(formData: FormData) {
 }
 
 export async function saveProject(formData: FormData) {
-  const { supabase } = await requirePortfolioAdmin();
+  const { supabase, user } = await requirePortfolioAdmin();
   const parsed = projectInput.safeParse({
     id: field(formData, "id"),
     title: field(formData, "title"),
@@ -169,6 +176,14 @@ export async function saveProject(formData: FormData) {
   if (!parsed.success) redirect(`/admin/projects?message=${encodeURIComponent(parsed.error.issues[0]?.message ?? "Please check the project details")}`);
 
   const { id, tags, key_features, media_urls, ...input } = parsed.data;
+  // A pasted screenshot (data URI) is stored to the media bucket on save; https links pass through.
+  if (input.cover_image_url && isEmbeddedImage(input.cover_image_url)) {
+    try {
+      input.cover_image_url = await storeEmbeddedImage(supabase, user.id, input.cover_image_url, "projects");
+    } catch (error) {
+      redirect(`/admin/projects?message=${encodeURIComponent(error instanceof EmbeddedImageError ? error.message : "That image could not be stored. Try the Upload image button.")}`);
+    }
+  }
   const gallery = splitLines(media_urls);
   if (gallery.some((url) => !/^https:\/\//i.test(url))) redirect("/admin/projects?message=Project%20images%20must%20use%20secure%20https%20URLs");
   const project = { ...input, tags: splitLines(tags.replaceAll(",", "\n")), key_features: splitLines(key_features), media_urls: gallery };
@@ -277,7 +292,7 @@ export async function deleteMessage(formData: FormData) {
 }
 
 export async function saveProfile(formData: FormData) {
-  const { supabase } = await requirePortfolioAdmin();
+  const { supabase, user } = await requirePortfolioAdmin();
   const fullName = field(formData, "full_name");
   const role = field(formData, "role");
   const about = field(formData, "about_body");
@@ -289,7 +304,17 @@ export async function saveProfile(formData: FormData) {
   const resume = field(formData, "resume_url");
   if (!fullName || fullName.length > 100 || !role || role.length > 140 || !about || about.length > 5000) redirect("/admin/profile?message=Please%20complete%20the%20required%20profile%20fields");
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect("/admin/profile?message=Enter%20a%20valid%20email%20address");
-  if ([portrait, resume].some((url) => url && !(/^(https:\/\/|\/)/i.test(url)) || url.length > 2048)) redirect("/admin/profile?message=Use%20a%20secure%20https%20URL%20or%20site-relative%20path");
+  if (resume && (!/^https:\/\//i.test(resume) || resume.length > 2048)) redirect("/admin/profile?message=The%20CV%20link%20must%20be%20a%20secure%20https%20URL");
+  let storedPortrait = portrait;
+  if (portrait && isEmbeddedImage(portrait)) {
+    try {
+      storedPortrait = await storeEmbeddedImage(supabase, user.id, portrait, "profile");
+    } catch (error) {
+      redirect(`/admin/profile?message=${encodeURIComponent(error instanceof EmbeddedImageError ? error.message : "That image could not be stored. Try the Upload button.")}`);
+    }
+  } else if (portrait && (!(/^(https:\/\/|\/)/i.test(portrait)) || portrait.length > 2048)) {
+    redirect("/admin/profile?message=Use%20a%20secure%20https%20URL%2C%20a%20pasted%20screenshot%2C%20or%20a%20site-relative%20path");
+  }
   const labels = [["GitHub", "github"], ["LinkedIn", "linkedin"], ["X", "x"], ["YouTube", "youtube"]] as const;
   const socialLinks = labels.map(([label, name]) => ({ label, url: field(formData, name) })).filter((item) => item.url);
   if (socialLinks.some(({ url }) => !/^https:\/\//i.test(url) || url.length > 2048)) redirect("/admin/profile?message=Social%20profile%20links%20must%20start%20with%20https");
@@ -297,7 +322,7 @@ export async function saveProfile(formData: FormData) {
   if (readError) redirect(`/admin/profile?message=${encodeURIComponent(readError.message)}`);
   const content = {
     ...(existing?.content ?? {}), brand: fullName, full_name: fullName, role, about_body: about, location, email,
-    availability, hero_title: heroTitle, portrait_url: portrait, resume_url: resume, social_links: socialLinks,
+    availability, hero_title: heroTitle, portrait_url: storedPortrait, resume_url: resume, social_links: socialLinks,
   };
   const { error } = await supabase.from("portfolio_settings").upsert({ id: 1, content }, { onConflict: "id" });
   if (error) redirect(`/admin/profile?message=${encodeURIComponent(error.message)}`);

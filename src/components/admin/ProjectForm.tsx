@@ -21,6 +21,8 @@ function ProjectEditor({ project, onCancel }: { project: PortfolioProject; onCan
   const [cover, setCover] = useState(project.cover_image_url ?? "");
   const [gallery, setGallery] = useState(project.media_urls ?? []);
   const editing = Boolean(project.id);
+  const coverIsEmbedded = cover.startsWith("data:image/");
+  const coverKb = Math.round((cover.length * 0.75) / 1024);
   return (
     <form action={saveProject} className="project-editor">
       <input type="hidden" name="id" value={project.id ?? ""} />
@@ -40,7 +42,8 @@ function ProjectEditor({ project, onCancel }: { project: PortfolioProject; onCan
         <Field label="Engineering focus / what I learned"><textarea name="learning" defaultValue={project.learning} rows={3} maxLength={1200} placeholder="Technical decisions, challenges, or learning" /></Field>
         <Field label="Live project link"><input type="url" name="project_url" defaultValue={project.project_url ?? ""} placeholder="https://…" /></Field>
         <Field label="Source code link"><input type="url" name="repo_url" defaultValue={project.repo_url ?? ""} placeholder="https://github.com/…" /></Field>
-        <Field label="Cover image URL"><input name="cover_image_url" value={cover} onChange={(event) => setCover(event.target.value)} placeholder="Upload an image or paste its URL" /></Field>
+        <Field label="Cover image URL" hint="Paste an https link, paste a copied screenshot, or use Upload — pasted images are stored automatically on save."><input name="cover_image_url" value={cover} onChange={(event) => setCover(event.target.value)} placeholder="Upload an image or paste its URL" /></Field>
+        {coverIsEmbedded && <p className="upload-status" role="status">{cover.length > 1_600_000 ? `Pasted image is about ${coverKb} KB — too large to paste. Use the Upload image button instead (up to 5 MB).` : `Pasted image (about ${coverKb} KB) will be stored in your media bucket when you save.`}</p>}
         <MediaUpload onUploaded={setCover} />
         <div className="cms-field"><span className="cms-field-label">Project gallery <span className="cms-field-hint">Upload multiple images for details.</span></span><ProjectGalleryUpload urls={gallery} onChange={setGallery} /></div>
         <Field label="Accent colour"><span className="colour-input"><input type="color" name="accent" defaultValue={project.accent || "#6957e8"} /><span>Used in the project artwork</span></span></Field>
