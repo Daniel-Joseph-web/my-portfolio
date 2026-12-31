@@ -1645,6 +1645,9 @@ a.article-row:hover > svg { transform:translate(2px,-2px); }
 .message-actions .message-delete { color:#d48476; }
 .contact-honeypot { position:absolute!important; left:-10000px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
 .contact-form-note.has-error { color:#ff9b85; }
+.contact-form-note.has-success { color:#8fd6a4; }
+.contact-form-status { align-self:center; display:grid; gap:6px; min-width:0; }
+.contact-form-fallback { display:inline-flex; align-items:center; gap:5px; color:var(--portfolio-accent-soft); font-size:11px; font-weight:650; text-decoration:underline; text-underline-offset:2px; }
 .contact-submit:disabled { opacity:.7; cursor:wait; }
 .lab-media-grid { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
 .lab-media-grid a { display:block; overflow:hidden; width:min(160px,40vw); height:96px; border:1px solid rgba(255,255,255,.12); border-radius:8px; }

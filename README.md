@@ -122,7 +122,7 @@ This repository is the code behind **[daniel-joseph-portfolio.vercel.app](https:
 - A public home page that renders published portfolio content only.
 - A private `/admin` CMS — Google sign-in allowlisted to the owner's email and verified server-side with Firebase Admin, editable site settings, project management, media uploads and a messages inbox.
 - A dynamic **GitHub engineering workspace** fed live from the public GitHub REST API — statistics, language distribution, recent activity, a repository explorer and a terminal-style commit log, cached server-side for 30 minutes with graceful loading, empty and error states.
-- A contact form backed by server-side validation.
+- A contact form backed by server-side validation, with honeypot spam filtering, a 20-second timeout and a prefilled `mailto:` fallback so a message is never lost when storage fails.
 - Authorization enforced in both server actions and PostgreSQL row-level security — no service-role keys in client code.
 - Clearly marked local defaults when Supabase credentials are not configured.
 
@@ -138,6 +138,18 @@ npm run dev
 ```
 
 **Database:** schema, policies and the public media bucket live in `supabase/migrations/` — apply with the Supabase CLI (`supabase db push`) or the SQL editor.
+
+> If your database was created before `20261231000000_fix_contact_email_check.sql`, apply that migration. An earlier version of the `contact_messages` email check used `\.` instead of `[.]`, which required every address to contain a literal backslash — so the form rejected every real submission with `23514`.
+
+**Contact notifications (optional):** messages are always stored in `contact_messages` and readable at `/admin/messages`. To also receive them by email, set:
+
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Resend API key used to send the notification |
+| `CONTACT_NOTIFICATION_EMAIL` | Where new-message notifications are delivered |
+| `CONTACT_FROM_EMAIL` | Verified sender, e.g. `Portfolio <enquiries@yourdomain.com>` (defaults to Resend's onboarding sender) |
+
+Leave them unset and the form still works — it simply skips the email step.
 
 **Checks:**
 

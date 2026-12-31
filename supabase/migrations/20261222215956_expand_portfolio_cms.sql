@@ -25,7 +25,9 @@ create policy "Portfolio owner has full entry access" on public.portfolio_entrie
 create table if not exists public.contact_messages (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 1 and 120),
-  email text not null check (char_length(email) <= 254 and email ~* '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'),
+  -- `[.]` instead of `\.`: a doubled backslash here becomes a regex literal
+  -- backslash, which silently requires every email address to contain one.
+  email text not null check (char_length(email) <= 254 and email ~* '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$'),
   subject text not null check (char_length(subject) between 1 and 180),
   message text not null check (char_length(message) between 1 and 8000),
   is_read boolean not null default false,
